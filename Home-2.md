@@ -55,7 +55,7 @@ graph TD
         Step1["1. Create/Update<br/>Entity Snapshot"]:::component
         
         %% (UPDATED WRAPPING & TEXT)
-        Step2["2. Update Complaint References<br/>(Involved Entities, Incidents, Officers)"]:::component
+        Step2["2. Update Complaint<br/> References (Involved Entities, Incidents,<br/> Officers)"]:::component
         
         Step3["3. Return Updated Entity"]:::component
 
