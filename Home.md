@@ -512,7 +512,7 @@ When entity usage is detected, a dialog appears:
 │     • Officer (Primary Investigating Officer)               │
 │                                                             │
 │ [ ] Complaint 25-000098                                     │
-│     • Involved Entity (no specific role)                      │
+│     • Involved Entity (no specific role)                    │
 │                                                             │
 │ ─────────────────────────────────────────────────────────── │
 │                                                             │
