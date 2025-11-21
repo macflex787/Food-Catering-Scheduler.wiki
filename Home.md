@@ -865,6 +865,8 @@ public class BranchSnapshotRequest
 }
 ```
 
+---
+
 ### **5.2 Key Workflows & Sequence Diagrams**
 
 #### **Workflow 1: Entity Save (In-Place Update)**
