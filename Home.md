@@ -1386,7 +1386,7 @@ If your module has custom entity references, update the model:
 | **GET** | `/api/complaint?id={id}&complaintNumber={number}` | Get complaint by ID or number |
 | **POST** | `/api/complaint/save` | Save complaint |
 
-### 8.2 Usage Detection Configuration
+### 7.2 Usage Detection Configuration
 
 #### Registering Usage Detectors
 **File:** `src/app/entity/services/instance-handler.service.ts`
