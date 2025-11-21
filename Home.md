@@ -864,3 +864,428 @@ public class BranchSnapshotRequest
     public object UpdatedEntityData { get; set; }
 }
 ```
+
+### **5.2 Key Workflows & Sequence Diagrams**
+
+#### **Workflow 1: Entity Save (In-Place Update)**
+```
+User edits entity within threshold (e.g., 2 minutes after creation)
+    │
+    ├─ User: Clicks "Save"
+    │
+    ├─ EntityDetailsComponent
+    │   └─ Captures form changes
+    │   └─ Calls: InstanceHandlerService.save()
+    │
+    ├─ InstanceHandlerService
+    │   └─ Detects: Existing entity (has ID)
+    │   └─ Runs usage detection (optional, may skip if within threshold)
+    │   └─ Calls: EntityContextService.save()
+    │
+    ├─ EntityContextService
+    │   └─ POST /api/entity/save
+    │   └─ Sends: Updated entity, force=false, selectedComplaintIds=[]
+    │
+    ├─ EntityController.Save()
+    │   └─ Extracts user info from JWT
+    │   └─ Sets updatedBy, updatedDate
+    │   └─ Calls: EntityFactory.SaveAsNewSnapShotAsync()
+    │
+    ├─ EntityFactory.UpdateEntity()
+    │   └─ Fetches old snapshot from database
+    │   └─ Compares dataHash (staleness check)
+    │   └─ Checks: IsDateWithinBounds(old.CreatedDate, entity.UpdatedDate)
+    │       ├─ TRUE (within 5 min threshold)
+    │       │   └─ Calls: UpdateInPlace()
+    │       │       └─ Recomputes hashes
+    │       │       └─ Replaces document in MongoDB (same ID)
+    │       │
+    │       └─ Returns: { status: "Ok", entities: [entity] }
+    │
+    ├─ EntityController
+    │   └─ Returns: HTTP 200 with updated entity
+    │
+    ├─ EntityContextService
+    │   └─ Updates pristine data
+    │   └─ Recomputes pristine hash
+    │
+    └─ EntityDetailsComponent
+        └─ Shows success message
+        └─ Updates form state
+```
+
+**Key Points:**
+- No usage detection needed (ID unchanged)
+- No reference updates needed
+- All complaints automatically see new data
+
+---
+
+#### **Workflow 2: Entity Save (Snapshot Creation - No Usage)**
+```
+User edits entity past threshold (e.g., 1 week after creation)
+Entity has NO usage in any complaints
+    │
+    ├─ User: Clicks "Save"
+    │
+    ├─ [Same flow as Workflow 1 until EntityFactory.UpdateEntity()]
+    │
+    ├─ EntityFactory.UpdateEntity()
+    │   └─ Fetches old snapshot
+    │   └─ Checks: IsDateWithinBounds(old.CreatedDate, entity.UpdatedDate)
+    │       └─ FALSE (past threshold)
+    │           └─ Calls: CreateNewSnapshotAndExpireOld()
+    │               │
+    │               ├─ Step 1: Expire old snapshot
+    │               │   └─ UPDATE entity SET expired = true WHERE id = old.id
+    │               │
+    │               ├─ Step 2: Generate new snapshot
+    │               │   └─ entity.Id = ObjectId.GenerateNewId()
+    │               │   └─ entity.Expired = false
+    │               │   └─ entity.CreatedDate = DateTime.Now
+    │               │   └─ Recomputes hashes
+    │               │
+    │               └─ Step 3: Insert new snapshot
+    │                   └─ INSERT INTO entity
+    │
+    │       └─ Commits transaction
+    │       └─ Returns: { status: "Ok", entities: [newEntity] }
+    │
+    ├─ EntityController
+    │   └─ Returns: HTTP 200 with new entity (new ID)
+    │
+    ├─ EntityContextService
+    │   └─ Detects: oldEntityId !== newEntityId
+    │   └─ Note: No reference updates needed (no complaints using this entity)
+    │
+    └─ EntityDetailsComponent
+        └─ URL updates to new entity ID
+        └─ Shows success message
+```
+
+**Key Points:**
+- New snapshot created (new ID)
+- Old snapshot expired
+- No complaints affected (entity not used)
+
+---
+
+#### **Workflow 3: Entity Save (Snapshot + Usage Detection + Selective Update)**
+```
+User edits entity past threshold
+Entity IS used in 3 complaints
+User selects to update only 2 complaints
+    │
+    ├─ User: Clicks "Save"
+    │
+    ├─ EntityDetailsComponent
+    │   └─ Calls: InstanceHandlerService.save()
+    │
+    ├─ InstanceHandlerService.save()
+    │   │
+    │   ├─ Step 1: Detect usage
+    │   │   └─ Calls: ComplaintEntityUsageService.getEntityUsage(groupingId)
+    │   │       │
+    │   │       ├─ ComplaintEntityUsageService
+    │   │       │   └─ GET /api/complaint/findByEntityGroupingId/{groupingId}
+    │   │       │   └─ Receives: [Complaint1, Complaint2, Complaint3]
+    │   │       │   └─ Analyzes each complaint:
+    │   │       │       • Complaint1: ["Victim in Incident #1"]
+    │   │       │       • Complaint2: ["Suspect in Incident #2", "Officer"]
+    │   │       │       • Complaint3: ["Involved Entity"]
+    │   │       │
+    │   │       └─ Returns: {
+    │   │             moduleType: "Complaints",
+    │   │             totalUsage: 3,
+    │   │             records: [...]
+    │   │           }
+    │   │
+    │   ├─ Step 2: Show warning dialog
+    │   │   └─ Opens: EntityUsageWarningDialogComponent
+    │   │       └─ Displays: All 3 complaints with checkboxes
+    │   │       └─ User: Unchecks Complaint3
+    │   │       └─ User: Clicks "Continue & Save (2)"
+    │   │       └─ Returns: {
+    │   │             confirmed: true,
+    │   │             selectedComplaintIds: ["complaint1", "complaint2"],
+    │   │             updateAll: false
+    │   │           }
+    │   │
+    │   ├─ Step 3: Store selection
+    │   │   └─ this.selectedComplaintIds = ["complaint1", "complaint2"]
+    │   │
+    │   ├─ Step 4: Call backend save
+    │   │   └─ EntityContextService.save(callback, force, skipNav, selectedIds)
+    │   │       └─ POST /api/entity/save?selectedComplaintIds=complaint1&selectedComplaintIds=complaint2
+    │   │
+    │   ├─ EntityController.Save()
+    │   │   └─ Extracts: selectedComplaintIds = ["complaint1", "complaint2"]
+    │   │   └─ Calls: EntityFactory.SaveAsNewSnapShotAsync(entity, force, selectedIds)
+    │   │
+    │   ├─ EntityFactory.UpdateEntity()
+    │   │   │
+    │   │   ├─ Check if selective update:
+    │   │   │   └─ selectedComplaintIds.Count = 2
+    │   │   │   └─ Total complaints using entity = 3
+    │   │   │   └─ 2 < 3 → isSelectiveUpdate = TRUE
+    │   │   │
+    │   │   ├─ ALWAYS create snapshot (bypass threshold):
+    │   │   │   └─ Calls: CreateNewSnapshotAndExpireOld()
+    │   │   │       ├─ Expire old: old.expired = true
+    │   │   │       ├─ Create new: entity.id = newId, entity.expired = false
+    │   │   │       └─ Insert new snapshot
+    │   │   │
+    │   │   └─ Commits transaction
+    │   │   └─ Returns: { status: "Ok", entities: [newEntity] }
+    │   │
+    │   ├─ EntityController
+    │   │   └─ Returns: HTTP 200 { entities: [newEntity] }
+    │   │
+    │   ├─ InstanceHandlerService (callback)
+    │   │   │
+    │   │   ├─ Detects: oldEntityId (abc) !== newEntityId (def)
+    │   │   │
+    │   │   ├─ Step 5: Update references
+    │   │   │   └─ Calls: ComplaintEntityUsageService.updateEntityReferences()
+    │   │   │       └─ POST /api/complaint/updateEntityReferencesAfterSnapshot
+    │   │   │       └─ Body: {
+    │   │   │             oldEntityId: "abc",
+    │   │   │             newEntityId: "def",
+    │   │   │             groupingId: "xyz",
+    │   │   │             selectedComplaintIds: ["complaint1", "complaint2"]
+    │   │   │           }
+    │   │   │
+    │   │   ├─ ComplaintController.UpdateEntityReferencesAfterSnapshot()
+    │   │   │   └─ Calls: ComplaintCollection.UpdateEntityReferencesAsync()
+    │   │   │       │
+    │   │   │       ├─ Filter: groupingId = "xyz" AND id IN ["complaint1", "complaint2"]
+    │   │   │       │
+    │   │   │       ├─ For Complaint1:
+    │   │   │       │   └─ Update involvedEntities[].id: abc → def
+    │   │   │       │   └─ Update incidents[].victims[].linkedEntityId: abc → def
+    │   │   │       │   └─ PRESERVE involvement flags
+    │   │   │       │   └─ ReplaceOne(complaint1)
+    │   │   │       │
+    │   │   │       ├─ For Complaint2:
+    │   │   │       │   └─ Update involvedEntities[].id: abc → def
+    │   │   │       │   └─ Update incidents[].suspects[].linkedEntityId: abc → def
+    │   │   │       │   └─ Update participatingStaffs[].linkedEntityId: abc → def
+    │   │   │       │   └─ PRESERVE involvement flags
+    │   │   │       │   └─ ReplaceOne(complaint2)
+    │   │   │       │
+    │   │   │       └─ Returns: complaintsUpdated = 2
+    │   │   │
+    │   │   └─ Returns: { success: true, complaintsUpdated: 2 }
+    │   │
+    │   ├─ Step 6: Navigate (if snapshot created)
+    │   │   └─ URL updates: /entities/abc → /entities/def
+    │   │   └─ Uses location.replaceState() for in-place update
+    │   │
+    │   └─ Step 7: Show success
+    │       └─ "Entity saved successfully"
+    │
+    └─ Result:
+        • Complaint1: Now references newEntity (def) ✅
+        • Complaint2: Now references newEntity (def) ✅
+        • Complaint3: Still references oldEntity (abc) ✅
+        • Entity history shows both snapshots
+```
+
+**Key Points:**
+- Selective update ALWAYS creates snapshot (bypasses threshold)
+- Only selected complaints updated
+- Non-selected complaints remain on old snapshot
+- Involvement flags preserved during update
+- URL updated to new entity ID
+
+---
+
+#### **Workflow 4: Entity Branching (Expired Entity from Complaint)**
+```
+User edits EXPIRED entity from complaint context
+System creates complaint-specific branch
+    │
+    ├─ User: In Complaint 25-000123
+    │   └─ Clicks "Edit Entity" on expired entity (abc)
+    │
+    ├─ ComplaintEntitySelectionService.listenChanges(entityId)
+    │   └─ Extracts complaint ID from URL
+    │   └─ Sets localStorage routing info:
+    │       {
+    │         type: "editEntity",
+    │         complaintId: "complaint123",
+    │         returnUrl: "/complaints/123",
+    │         destinationUrl: "/complaints/123/entities/abc"
+    │       }
+    │   └─ Navigates to: /complaints/123/entities/abc
+    │
+    ├─ EntityDetailsComponent.ngOnInit()
+    │   └─ Detects: entity.expired = true
+    │   └─ Fetches fresh entity from database (ensures correct expiration status)
+    │   └─ Shows banner: "Editing from Complaint Context"
+    │
+    ├─ User: Makes edits, clicks "Save"
+    │
+    ├─ EntityDetailsComponent (save button handler)
+    │   └─ Calls: getComplaintIdFromRoute()
+    │       ├─ Checks localStorage for redirectInfo.complaintId
+    │       └─ Returns: "complaint123"
+    │   └─ Calls: InstanceHandlerService.save(callback, force, skipNav, complaintId)
+    │
+    ├─ InstanceHandlerService.save()
+    │   │
+    │   ├─ Detects:
+    │   │   • complaintId = "complaint123" (provided)
+    │   │   • entity.expired = true
+    │   │
+    │   ├─ Calls: createBranchedSnapshotForComplaint()
+    │   │   └─ EntityDataService.createBranchedSnapshot()
+    │   │       └─ POST /api/entity/branch-from-complaint
+    │   │       └─ Body: {
+    │   │             currentSnapshotId: "abc",
+    │   │             complaintId: "complaint123",
+    │   │             entityType: "Person",
+    │   │             updatedEntityData: { ...editedEntity }
+    │   │           }
+    │   │
+    │   ├─ EntityController.CreateBranchedSnapshotForComplaint()
+    │   │   │
+    │   │   ├─ Step 1: Fetch current snapshot (abc)
+    │   │   │
+    │   │   ├─ Step 2: Fetch complaint info
+    │   │   │   └─ ComplaintCollection.GetComplaintAsync("complaint123")
+    │   │   │   └─ Extract: complaintNumber = "25-000123"
+    │   │   │
+    │   │   ├─ Step 3: Create branch
+    │   │   │   └─ EntityFactory.CreateBranchedSnapshotForComplaint()
+    │   │   │       │
+    │   │   │       ├─ Create new entity:
+    │   │   │       │   • id = newId (def)
+    │   │   │       │   • groupingId = same as parent (xyz)
+    │   │   │       │   • expired = TRUE (always)
+    │   │   │       │   • isBranch = TRUE
+    │   │   │       │   • branchedFromSnapshotId = "abc"
+    │   │   │       │   • branchComplaintId = "complaint123"
+    │   │   │       │   • branchComplaintNumber = "25-000123"
+    │   │   │       │   • createdBy, updatedBy = user name
+    │   │   │       │   • Recompute hashes
+    │   │   │       │
+    │   │   │       ├─ Insert new branch into entity collection
+    │   │   │       │
+    │   │   │       ├─ Update complaint references:
+    │   │   │       │   └─ Complaint.involvedEntities[].id: abc → def
+    │   │   │       │   └─ Complaint.incidents[].victims[].linkedEntityId: abc → def
+    │   │   │       │   └─ Complaint.incidents[].suspects[].linkedEntityId: abc → def
+    │   │   │       │   └─ PRESERVE involvement flags
+    │   │   │       │
+    │   │   │       └─ Save updated complaint
+    │   │   │
+    │   │   └─ Returns: { status: "Ok", entities: [branchEntity], newSnapshotId: "def" }
+    │   │
+    │   ├─ InstanceHandlerService (callback)
+    │   │   │
+    │   │   ├─ Updates localStorage routing info:
+    │   │   │   └─ destinationUrl: /complaints/123/entities/abc → /complaints/123/entities/def
+    │   │   │
+    │   │   ├─ Navigates: /complaints/123/entities/def (replaceUrl: true)
+    │   │   │
+    │   │   ├─ Shows success:
+    │   │   │   └─ "Entity Updated - Changes saved for this complaint only"
+    │   │   │
+    │   │   └─ Calls: ComplaintEntitySelectionService.entityUpdatesHandler()
+    │   │       └─ Updates complaint in-memory data
+    │   │       └─ Reloads complaint from database (ensures fresh data)
+    │   │       └─ Emits: entityUpdatesComplete$ = true
+    │   │
+    │   └─ EntityDetailsComponent (callback)
+    │       └─ Listens for entityUpdatesComplete$
+    │       └─ Navigates back to complaint with fragment
+    │       └─ Auto-scrolls to #involvedEntities
+    │
+    └─ Result:
+        • Branch entity (def) created ✅
+        • Complaint 25-000123 now uses branch (def) ✅
+        • Other complaints still use original (abc) ✅
+        • Entity history shows branch with complaint link ✅
+        • Main timeline unchanged ✅
+```
+
+**Key Points:**
+- Branch creation triggered by: expired entity + complaint context
+- Branch always marked: `expired: true`, `isBranch: true`
+- Only the specific complaint updated
+- Other complaints unaffected
+- Branch appears in entity history with complaint link
+
+---
+
+#### **Workflow 5: Cross-Complaint Reference Sync (In-Place Update)**
+```
+User edits entity within threshold
+Entity is used in 3 complaints on DIFFERENT old snapshot IDs
+All complaints need to sync to current snapshot
+    │
+    ├─ Scenario Setup:
+    │   • Entity groupingId: xyz
+    │   • Current snapshot: def (expired: false)
+    │   • Complaint1 references: abc (old snapshot)
+    │   • Complaint2 references: def (current snapshot)
+    │   • Complaint3 references: bcd (another old snapshot)
+    │
+    ├─ User: Edits entity (def) within threshold
+    │   └─ Clicks "Save"
+    │
+    ├─ EntityFactory.UpdateEntity()
+    │   └─ Determines: Within threshold → UpdateInPlace()
+    │   └─ Replaces entity document (same ID: def)
+    │   └─ Returns: { status: "Ok", entities: [def] }
+    │
+    ├─ InstanceHandlerService (callback)
+    │   │
+    │   ├─ Detects: oldEntityId (def) === newEntityId (def)
+    │   │   └─ No snapshot created
+    │   │
+    │   ├─ BUT: Some complaints may be on old snapshots
+    │   │
+    │   ├─ Calls: ComplaintEntityUsageService.updateEntityReferencesWithGrouping()
+    │   │   └─ POST /api/complaint/updateEntityReferencesWithGrouping
+    │   │   └─ Body: {
+    │   │         oldEntityId: "def",
+    │   │         newEntityId: "def",
+    │   │         groupingId: "xyz",
+    │   │         selectedComplaintIds: []  // Empty = update all
+    │   │       }
+    │   │
+    │   ├─ ComplaintController.UpdateEntityReferencesWithGrouping()
+    │   │   └─ Calls: ComplaintCollection.UpdateEntityReferencesWithGroupingAsync()
+    │   │       │
+    │   │       ├─ Filter: involvedEntities.groupingId = "xyz"
+    │   │       │   └─ Finds: [Complaint1, Complaint2, Complaint3]
+    │   │       │
+    │   │       ├─ For each complaint:
+    │   │       │   │
+    │   │       │   ├─ Collect all old entity IDs with this groupingId:
+    │   │       │   │   • Complaint1: oldEntityIds = [abc]
+    │   │       │   │   • Complaint2: oldEntityIds = [def]
+    │   │       │   │   • Complaint3: oldEntityIds = [bcd]
+    │   │       │   │
+    │   │       │   ├─ Update involvedEntities:
+    │   │       │   │   └─ IF involvedEntity.groupingId == "xyz" AND id != "def"
+    │   │       │   │       └─ involvedEntity.id = "def"
+    │   │       │   │       └─ PRESERVE involvement flags
+    │   │       │   │
+    │   │       │   ├─ Update incidents:
+    │   │       │   │   └─ IF linkedEntityId IN oldEntityIds AND != "def"
+    │   │       │   │       └─ linkedEntityId = "def"
+    │   │       │   │
+    │   │       │   └─ Save complaint
+    │   │       │
+    │   │       └─ Returns: complaintsUpdated = 3
+    │   │
+    │   └─ Result: All complaints now reference current snapshot (def)
+    │
+    └─ Final State:
+        • Complaint1: abc → def ✅
+        • Complaint2: def (no change) ✅
+        • Complaint3: bcd → def ✅
+        • All complaints synced to current snapshot ✅
