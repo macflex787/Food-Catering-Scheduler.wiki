@@ -412,6 +412,7 @@ Main Timeline:
             ├─ 🌿 Branch: Complaint 25-000123 (Currently Used)
             |
             └─ 🌿 Branch: Complaint 25-000098 (Superseded)
+```
 ```mermaid
 graph TD
     %% STYLING DEFINITIONS
