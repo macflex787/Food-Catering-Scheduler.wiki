@@ -29,6 +29,28 @@ Developers: Engineers joining the team who need to understand the entity archite
 QA/Testing: Team members responsible for validating entity behavior across different scenarios
 
 1.4 Key Terminology
-<img width="1622" height="924" alt="image" src="https://github.com/user-attachments/assets/990c40e7-0087-4f5c-8dc5-b44e510a52e4" />
+<html>
+<body>
+<!--StartFragment--><h3 class="font-claude-response-subheading text-text-100 mt-1 -mb-1.5"><strong>1.4 Key Terminology</strong></h3>
+<pre class="font-ui border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]">
+Term | Definition
+-- | --
+Entity | Any person, business, staff member, or organization tracked in the system
+Snapshot | A point-in-time copy of an entity's data
+Grouping ID | Unique identifier that links all snapshots of the same entity together
+Expired Entity | An entity snapshot that has been superseded by a newer version
+Current Entity | The most recent, unexpired snapshot of an entity (Expired = false)
+Branched Entity | A complaint-specific copy of an entity that exists outside the main timeline
+Snapshot Threshold | Time-based rule determining whether edits create a new snapshot (currently 5 minutes for testing, 7 days in production)
+In-Place Update | Editing an entity within the threshold period, updating the existing snapshot
+Usage Detection | System that identifies where an entity is referenced across modules
+Selective Update | User choosing specific complaints to receive entity updates
+Involvement Flags | Attributes like isVictim, isSuspect, isComplainant, isArrestee that define an entity's role in a complaint
+
+</pre>
+<hr class="border-border-300 my-2">
+<h2 class="font-claude-response-heading text-text-100 mt-1 -mb-0.5"><strong>2. High-Level Architecture Overview</strong></h2><!--EndFragment-->
+</body>
+</html>
 
 2. High-Level Architecture Overview
