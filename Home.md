@@ -158,3 +158,65 @@ graph TD
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
+
+### 2.3 Data Flow Overview
+
+#### Entity Save Flow
+
+```mermaid
+graph TD
+    %% STYLING DEFINITIONS (Black Background / White Text)
+    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
+    classDef decision fill:#000,stroke:#fff,stroke-width:1px,color:white,shape:rhombus;
+    classDef start fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
+
+    %% PHASE 1: FRONTEND LOGIC & ORCHESTRATION
+    subgraph Logic [1. Frontend Logic & Orchestration]
+        direction TB
+        Start((User)):::start
+        Save[Click Save Button]:::component
+        
+        Handler["Instance Handler Checks:<br/>• Expired? (Branch)<br/>• Threshold? (Update In-Place)<br/>• Past Threshold? (New Snapshot)"]:::component
+        
+        Usage["Usage Detection:<br/>Find complaints using entity"]:::component
+        
+        UserDec{User Decision}:::decision
+
+        Start --> Save
+        Save --> Handler
+        Handler --> Usage
+        Usage --> UserDec
+    end
+
+    %% PHASE 2: BACKEND EXECUTION
+    subgraph Backend [2. Backend Updates]
+        direction TB
+        BE_Snap[1. Create/Update Snapshot]:::component
+        BE_Ref[2. Update Complaint References<br/>(Involved, Incidents, Officers)]:::component
+        BE_Ret[3. Return Updated Entity]:::component
+
+        BE_Snap --> BE_Ref
+        BE_Ref --> BE_Ret
+    end
+
+    %% PHASE 3: FRONTEND SYNC
+    subgraph Sync [3. Frontend Sync]
+        FE_Reload[Reload Complaint Data]:::component
+        FE_UI[Update UI & Flags]:::component
+        
+        FE_Reload --> FE_UI
+    end
+
+    %% CONNECTIONS BETWEEN SUBGRAPHS
+    UserDec -- "Update All / Specific" --> BE_Snap
+    UserDec -- "No Usage Detected" --> BE_Snap
+    BE_Ret --> FE_Reload
+
+    %% STYLING (Darker Beige/Brown Palette)
+    style Logic fill:#D2B48C,stroke:#333,stroke-width:2px
+    style Backend fill:#C19A6B,stroke:#333,stroke-width:2px
+    style Sync fill:#D2B48C,stroke:#333,stroke-width:2px
+
+    %% FORCE BLACK ARROWS
+    linkStyle default stroke:#000,stroke-width:2px,fill:none;
+```
