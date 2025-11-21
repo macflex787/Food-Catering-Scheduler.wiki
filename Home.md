@@ -628,7 +628,7 @@ Use selective updates when you want to:
 
 ---
 
-### Workflow
+#### Workflow
 
 1. **Edit entity as normal**
 2. **Click Save**
@@ -643,7 +643,7 @@ Use selective updates when you want to:
 
 ---
 
-### Result
+#### Result
 
 - [x] Selected complaints updated with new entity snapshot
 - [x] Non-selected complaints remain on old version
