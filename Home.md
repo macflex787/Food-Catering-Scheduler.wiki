@@ -326,7 +326,6 @@ How It Works
 
 ```mermaid
 graph TD
-    %% STYLING DEFINITIONS
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
     classDef decision fill:#000,stroke:#fff,stroke-width:1px,color:white,shape:rhombus;
 
@@ -352,7 +351,6 @@ graph TD
         Step2 --> Step3;
     end
 
-    %% STYLING (Tan/Brown Background)
     style Logic fill:#C19A6B,stroke:#333,stroke-width:2px;
 
     %% FORCE BLACK ARROWS
