@@ -259,13 +259,13 @@ graph TD
 
 ### 3.1 Entity Snapshots & Versioning
 
-#### What Are Snapshots?
+What Are Snapshots?
 Entities in TrackCrime use a snapshot-based versioning system. Instead of directly overwriting entity data, the system creates new "snapshots" (copies) at specific points in time. This provides:
 * **Complete audit trail:** Every change is preserved.
 * **Historical accuracy:** Past records reference the entity data as it existed at that time.
 * **Data integrity:** Prevents unintended changes to historical records.
 
-#### Snapshot Structure
+Snapshot Structure
 Each entity snapshot contains:
 
 ```typescript
@@ -283,7 +283,7 @@ Each entity snapshot contains:
 }
 ```
 
-#### Key Rules
+Key Rules
 * **One Current Snapshot Per Entity:** Only one snapshot can have `expired: false` per `groupingId`.
 * **Immutable After Threshold:** Once past the threshold, old snapshots become read-only (expired).
 * **Grouping ID Consistency:** All snapshots of the same entity share a `groupingId`.
@@ -292,12 +292,12 @@ Each entity snapshot contains:
 
 ### 3.2 Snapshot Threshold Logic
 
-#### The Threshold Concept
+The Threshold Concept
 The system uses a time-based threshold to determine whether to:
 * **Update in-place:** Edit the existing snapshot.
 * **Create new snapshot:** Preserve the old record and create a new one.
 
-#### Current Configuration
+Current Configuration
 | Environment | Duration |
 | :--- | :--- |
 | **Testing** | 5 minutes (0.083 hours) |
@@ -305,7 +305,7 @@ The system uses a time-based threshold to determine whether to:
 
 **Code Location:** `EntitySnapshotExtensions.cs`
 
-#### How It Works
+How It Works
 
 ```mermaid
 graph TD
@@ -341,11 +341,11 @@ graph TD
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
-#### Why This Matters
+Why This Matters
 * **Within Threshold:** Quick corrections (like fixing typos) don't clutter the history with unnecessary versions.
 * **Past Threshold:** Creates a solid audit trail and prevents overwriting historical data that other reports might currently reference.
 
-#### Example Scenarios
+Example Scenarios
 
 | Scenario | Action | Result |
 | :--- | :--- | :--- |
@@ -354,13 +354,13 @@ graph TD
 | **User edits expired entity from complaint** | Branch created | A complaint-specific copy is created; it does not affect other records. |
 ### 3.3 Entity Branching System
 
-#### What Is Branching?
+What Is Branching?
 Branching allows complaint-specific edits to expired entities without affecting other complaints or the main entity timeline. This is critical when:
 
 * **Multiple complaints** reference different versions of the same entity.
 * An officer needs to update entity info for **one specific complaint**.
 * **Historical accuracy** must be preserved for other records.
-#### Branch Characteristics
+Branch Characteristics
 ```typescript
 {
   id: "new-branch-id",
@@ -373,7 +373,7 @@ Branching allows complaint-specific edits to expired entities without affecting 
   // ... entity data
 }
 ```
-#### **When Branches Are Created**
+**When Branches Are Created**
 
 This occurs automatically when all of the following conditions are met:
 1. User edits an **expired entity** (expired = true)
@@ -382,7 +382,7 @@ This occurs automatically when all of the following conditions are met:
 
 **Code Location**: `EntityFactory.CreateBranchedSnapshotForComplaint()`
 
-#### **Branch Workflow**
+**Branch Workflow**
 ```
 User clicks "Edit Entity" on expired entity in complaint
     ↓
@@ -403,10 +403,10 @@ Result:
 ```
 ### 3.4 Usage Detection & Reference Management
 
-#### What Is Usage Detection?
+What Is Usage Detection?
 Usage detection identifies where an entity is referenced across the entire application *before* allowing updates. This prevents breaking relationships and gives users control over how changes propagate.
 
-#### Architecture
+Architecture
 The system uses a universal interface-based architecture to decouple the core entity system from specific modules (like Complaints or Warrants).
 
 * **Interface:** `IEntityUsageDetector`
@@ -417,7 +417,7 @@ The system uses a universal interface-based architecture to decouple the core en
 - 🔲 `WarrantUsageService` (To be implemented)
 - 🔲 `CitationUsageService` (To be implemented)
 
-#### **Usage Detection Flow**
+**Usage Detection Flow**
 ```
 User clicks "Save" on entity
     ↓
@@ -442,7 +442,7 @@ If usage > 0:
   - User chooses update strategy
 ```
 
-#### **Update Orchestration**
+**Update Orchestration**
 
 After user decision, the system orchestrates updates across all modules:
 
@@ -473,17 +473,17 @@ Update Process:
 
 ### **3.5 Selective Updates**
 
-#### **What Are Selective Updates?**
+**What Are Selective Updates?**
 
 Selective updates give users **granular control** over which complaints receive entity changes. Instead of forcing an "all or nothing" approach, users can choose specific complaints to update.
 
-#### **Use Cases**
+**Use Cases**
 
 1. **Partial Information Update**: Officer learns suspect's middle name but only wants to update the most recent complaint
 2. **Sensitive Changes**: Name change should apply to new complaints but preserve historical records
 3. **Data Correction**: Fix typo in one complaint without affecting closed cases
 
-#### **User Interface**
+**User Interface**
 
 When entity usage is detected, a dialog appears:
 ```
@@ -527,7 +527,7 @@ When entity usage is detected, a dialog appears:
 
 ### **4.1 Searching for Entities**
 
-#### **Basic Search**
+**Basic Search**
 
 1. Navigate to **Entity Search** page
 2. Use filters:
@@ -535,7 +535,7 @@ When entity usage is detected, a dialog appears:
    - **Keywords**: Name, address, or other identifying info
 3. Click **Search**
 
-#### **Fuzzy Search (Optional)**
+**Fuzzy Search (Optional)**
 
 For finding entities with potential typos or variations:
 
@@ -554,13 +554,13 @@ For finding entities with potential typos or variations:
 
 ### **4.3 Editing Entities**
 
-#### **From Entity Search**
+**From Entity Search**
 1. Locate entity in search results
 2. Click **Edit Entity** icon
 3. Make changes
 4. Click **Save**
 
-#### **From Complaint Context**
+**From Complaint Context**
 1. Navigate to complaint → Involved Entities / Victims / Suspects
 2. Click **Edit Entity** icon on entity row
 3. Make changes
@@ -568,13 +568,13 @@ For finding entities with potential typos or variations:
 
 ### **4.4 Understanding Entity History**
 
-#### **Viewing History**
+**Viewing History**
 
 1. Find entity in Entity Search
 2. Click **View History** icon
 3. View timeline of all snapshots
 
-#### **History Timeline Elements**
+**History Timeline Elements**
 
 **Main Timeline Snapshots:**
 - **Green (Current)**: Active, unexpired snapshot
@@ -594,7 +594,7 @@ For finding entities with potential typos or variations:
 
 ### **4.5 Working with Expired Entities**
 
-#### **Scenario: Editing Expired Entity from Complaint**
+**Scenario: Editing Expired Entity from Complaint**
 
 When you click "Edit Entity" on an expired entity in a complaint:
 
@@ -619,7 +619,7 @@ You'll see a banner at the top of the entity edit page:
 ```
 ### 4.6 Selective Updates
 
-#### When to Use
+When to Use
 Use selective updates when you want to:
 
 - Update only recent complaints
@@ -628,7 +628,7 @@ Use selective updates when you want to:
 
 ---
 
-#### Workflow
+Workflow
 
 1. **Edit entity as normal**
 2. **Click Save**
@@ -637,13 +637,13 @@ Use selective updates when you want to:
     - **Update All:** All complaints get the changes
     - **Select Specific:** Choose which complaints to update
 
-#### If "Select Specific":
+If "Select Specific":
 - Check boxes next to complaints to update
 - Click **Continue & Save**
 
 ---
 
-#### Result
+Result
 
 - [x] Selected complaints updated with new entity snapshot
 - [x] Non-selected complaints remain on old version
@@ -653,9 +653,9 @@ Use selective updates when you want to:
 
 ## 5.1 Technical Implementation Details
 
-### Frontend Architecture
+Frontend Architecture
 
-#### Key Services
+Key Services
 
 - **EntityContextService** (`entity/services/context.service.ts`)
   - Manages entity state
@@ -680,7 +680,7 @@ Use selective updates when you want to:
 
 ---
 
-#### Key Components
+Key Components
 
 - **EntityDetailsComponent** (`entity/components/details/details.component.ts`)
   - Main entity edit form
@@ -702,7 +702,7 @@ Use selective updates when you want to:
 
 ### Backend Architecture
 
-#### Key Classes
+Key Classes
 
 - **EntityFactory** (`Business/EntityFactory.cs`)
   - `CreateAsync<T>()`: Creates new entities
@@ -727,7 +727,7 @@ Use selective updates when you want to:
 
 ---
 
-#### Controllers
+Controllers
 
 - **EntityController** (`WebApi/Controllers/EntityController.cs`)
   - `POST /api/entity/create`: Create new entity
@@ -742,9 +742,9 @@ Use selective updates when you want to:
 
 ---
 
-### Data Models
+Data Models
 
-#### Frontend
+Frontend
 
 ```typescript
 // Entity base model (@tei/le-data-models)
@@ -797,7 +797,7 @@ export interface EntityUsageRecord {
 }
 
 ```
-#### Backend
+Backend
 
 ```typescript
 // Entity.cs (TEI.LawEnforcement.DataModels)
@@ -869,7 +869,7 @@ public class BranchSnapshotRequest
 
 ## **5.2 Key Workflows & Sequence Diagrams**
 
-### **Workflow 1: Entity Save (In-Place Update)**
+**Workflow 1: Entity Save (In-Place Update)**
 ```
 User edits entity within threshold (e.g., 2 minutes after creation)
     │
@@ -923,7 +923,7 @@ User edits entity within threshold (e.g., 2 minutes after creation)
 
 ---
 
-### **Workflow 2: Entity Save (Snapshot Creation - No Usage)**
+**Workflow 2: Entity Save (Snapshot Creation - No Usage)**
 ```
 User edits entity past threshold (e.g., 1 week after creation)
 Entity has NO usage in any complaints
@@ -972,7 +972,7 @@ Entity has NO usage in any complaints
 
 ---
 
-### **Workflow 3: Entity Save (Snapshot + Usage Detection + Selective Update)**
+**Workflow 3: Entity Save (Snapshot + Usage Detection + Selective Update)**
 ```
 User edits entity past threshold
 Entity IS used in 3 complaints
@@ -1102,7 +1102,7 @@ User selects to update only 2 complaints
 
 ---
 
-### **Workflow 4: Entity Branching (Expired Entity from Complaint)**
+**Workflow 4: Entity Branching (Expired Entity from Complaint)**
 ```
 User edits EXPIRED entity from complaint context
 System creates complaint-specific branch
@@ -1221,7 +1221,7 @@ System creates complaint-specific branch
 
 ---
 
-### **Workflow 5: Cross-Complaint Reference Sync (In-Place Update)**
+**Workflow 5: Cross-Complaint Reference Sync (In-Place Update)**
 ```
 User edits entity within threshold
 Entity is used in 3 complaints on DIFFERENT old snapshot IDs
@@ -1324,16 +1324,16 @@ To add entity usage detection to a new module, you must implement:
 
 ## 6.2 Frontend Implementation
 
-### Step 1: Create Usage Detector Service
+Step 1: Create Usage Detector Service
 
 **File:**  
 `src/app/[module]/services/[module]-entity-usage.service.ts`
 
-### Step 2: Register Service in Entity Instance Handler
+Step 2: Register Service in Entity Instance Handler
 **File:** 
 `src/app/entity/services/instance-handler.service.ts`
 
-### Step 3: Provide Service in Module
+Step 3: Provide Service in Module
 **File:** 
 `src/app/warrant/warrant.module.ts`
 
@@ -1341,18 +1341,18 @@ To add entity usage detection to a new module, you must implement:
 
 ## 6.3 Backend Implementation
 
-### Step 1: Add Data Model (if needed) (TEI.LawEnforcement.DataModels repo)
+Step 1: Add Data Model (if needed) (TEI.LawEnforcement.DataModels repo)
 If your module has custom entity references, update the model:
 
 **File:** 
 `TEI.LawEnforcement.DataModels/RMS/Warrant.cs`
 
-### Step 2: Add Collection Methods
+Step 2: Add Collection Methods
 
 **File:** 
 `DataAccess/Facades/WarrantCollection.cs`
 
-### Step 3: Add Controller Endpoints
+Step 3: Add Controller Endpoints
 
 **File:** 
 `WebApi/Controllers/WarrantController.cs`
@@ -1363,7 +1363,7 @@ If your module has custom entity references, update the model:
 
 ## 7.1 API Endpoint Reference
 
-### Entity Endpoints
+Entity Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -1375,7 +1375,7 @@ If your module has custom entity references, update the model:
 | **GET** | `/api/entity/history/paging?primaryGroupingId={id}` | Get entity history with complaint context |
 | **GET** | `/api/entity/getEntitiesByIds?id[]={ids}` | Get multiple entities by IDs |
 
-### Complaint Endpoints
+Complaint Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -1388,7 +1388,7 @@ If your module has custom entity references, update the model:
 
 ## 7.2 Usage Detection Configuration
 
-### Registering Usage Detectors
+Registering Usage Detectors
 **File:** `src/app/entity/services/instance-handler.service.ts`
 
 ```typescript
