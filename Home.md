@@ -12,21 +12,21 @@ QA Testing Guide
 Appendix
 
 
-1. Overview & Introduction
-1.1 Purpose
+## 1. Overview & Introduction
+
+### 1.1 Purpose
 The Entity System is the backbone of TrackCrime's data management, providing a unified way to manage people, businesses, staff, and other entities across all modules (Complaints, Warrants, Use of Force, etc.). This system ensures data integrity, maintains historical records, and provides intelligent relationship tracking across the application.
-1.2 Key Features
 
-Snapshot Versioning: Automatically creates historical snapshots of entities when edits occur past a threshold
-Usage Detection: Tracks where entities are used across different modules
-Selective Updates: Allows users to choose which complaints receive entity updates
-Entity Branching: Enables complaint-specific edits to expired entities without affecting other records
-Reference Management: Automatically updates entity references across the system to maintain data integrity
+### 1.2 Key Features
+* **Snapshot Versioning:** Automatically creates historical snapshots of entities when edits occur past a threshold
+* **Usage Detection:** Tracks where entities are used across different modules
+* **Selective Updates:** Allows users to choose which complaints receive entity updates
+* **Entity Branching:** Enables complaint-specific edits to expired entities without affecting other records
+* **Reference Management:** Automatically updates entity references across the system to maintain data integrity
 
-1.3 Target Audience
-
-Developers: Engineers joining the team who need to understand the entity architecture or implement usage detection in new modules
-QA/Testing: Team members responsible for validating entity behavior across different scenarios
+### 1.3 Target Audience
+* **Developers:** Engineers joining the team who need to understand the entity architecture or implement usage detection in new modules
+* **QA/Testing:** Team members responsible for validating entity behavior across different scenarios
 
 1.4 Key Terminology
 ## 1.4 Key Terminology
@@ -44,4 +44,5 @@ QA/Testing: Team members responsible for validating entity behavior across diffe
 | **Usage Detection** | System that identifies where an entity is referenced across modules |
 | **Selective Update** | User choosing specific complaints to receive entity updates |
 | **Involvement Flags** | Attributes like `isVictim`, `isSuspect`, `isComplainant`, `isArrestee` that define an entity's role in a complaint |
+
 2. High-Level Architecture Overview
