@@ -649,3 +649,93 @@ Use selective updates when you want to:
 - [x] Non-selected complaints remain on old version
 - [x] Entity history shows which complaint uses which version
 
+# 5. Developer Guide
+
+## 5.1 Technical Implementation Details
+
+### Frontend Architecture
+
+#### Key Services
+
+- **EntityContextService** (`entity/services/context.service.ts`)
+  - Manages entity state
+  - Handles pristine/dirty tracking
+  - Computes data hashes
+
+- **EntityDataService** (`entity/services/data.service.ts`)
+  - API communication layer
+  - CRUD operations
+  - Branch creation endpoint
+
+- **EntityInstanceHandlerService** (`entity/services/instance-handler.service.ts`)
+  - Orchestrates save logic
+  - Runs usage detection
+  - Shows warning dialog
+  - Calls backend with selected complaint IDs
+
+- **ComplaintEntityUsageService** (`complaint/services/complaint-entity-usage.service.ts`)
+  - Implements `IEntityUsageDetector` interface
+  - Detects entity usage in complaints
+  - Updates entity references after snapshot
+
+---
+
+#### Key Components
+
+- **EntityDetailsComponent** (`entity/components/details/details.component.ts`)
+  - Main entity edit form
+  - Integrates with Instance Handler
+  - Handles save/saveSelect buttons
+  - Detects complaint context for branching
+
+- **EntityHistoryComponent** (`entity/components/entity-history/entity-history.component.ts`)
+  - Displays snapshot timeline
+  - Shows branches with complaint links
+  - Renders audit information
+
+- **EntityUsageWarningDialogComponent** (`entity/components/entity-usage-warning-dialog/`)
+  - User interface for selective updates
+  - Checkbox selection for complaints
+  - "Update All" vs "Select Specific" toggle
+
+---
+
+### Backend Architecture
+
+#### Key Classes
+
+- **EntityFactory** (`Business/EntityFactory.cs`)
+  - `CreateAsync<T>()`: Creates new entities
+  - `SaveAsNewSnapShotAsync<T>()`: Main save entry point
+  - `UpdateEntity<T>()`: Handles snapshot logic and threshold
+  - `CreateBranchedSnapshotForComplaint<T>()`: Creates branches
+
+- **EntitySnapshotExtensions** (`Business/EntitySnapshotExtensions.cs`)
+  - `HandleSnapshotDecision()`: Determines in-place vs snapshot
+  - Overloads for Person, Business, Staff, etc.
+  - Threshold configuration
+
+- **EntityCollection** (`DataAccess/Facades/EntityCollection.cs`)
+  - MongoDB operations for entities
+  - `GetEntityHistoryWithContext()`: Fetches history with complaint info
+  - `SearchAsync()`: Entity search with fuzzy matching
+
+- **ComplaintCollection** (`DataAccess/Facades/ComplaintCollection.cs`)
+  - `FindByEntityGroupingIdAsync()`: Finds complaints using entity
+  - `UpdateEntityReferencesAsync()`: Updates references after snapshot
+  - `UpdateEntityReferencesWithGroupingAsync()`: Handles in-place updates
+
+---
+
+#### Controllers
+
+- **EntityController** (`WebApi/Controllers/EntityController.cs`)
+  - `POST /api/entity/create`: Create new entity
+  - `POST /api/entity/save?selectedComplaintIds=[]`: Save with selective updates
+  - `POST /api/entity/branch-from-complaint`: Create branch
+  - `GET /api/entity/history/paging`: Get entity history
+
+- **ComplaintController** (`WebApi/Controllers/ComplaintController.cs`)
+  - `GET /api/complaint/findByEntityGroupingId/{groupingId}`: Usage detection
+  - `POST /api/complaint/updateEntityReferencesAfterSnapshot`: Update references
+  - `POST /api/complaint/updateEntityReferencesWithGrouping`: Handle grouping updates
