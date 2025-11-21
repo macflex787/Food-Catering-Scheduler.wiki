@@ -152,9 +152,10 @@ graph TD
     %% LINKING
     APIReq -.-> Controller
 
-    %% STYLE TWEAKS
-    style FE fill:#f9f9f9,stroke:#333,stroke-width:2px
-    style BE fill:#f0f0f0,stroke:#333,stroke-width:2px
+    %% STYLE TWEAKS (Beige/Tan backgrounds)
+    %% Changed fills to warmer tan colors to match 2.1
+    style FE fill:#e3dac9,stroke:#333,stroke-width:2px
+    style BE fill:#dcd3c2,stroke:#333,stroke-width:2px
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
