@@ -159,6 +159,11 @@ graph TD
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
 
+### 2.3 Data Flow Overview
+
+#### Entity Save Flow
+
+```mermaid
 graph TD
     %% STYLING DEFINITIONS
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
@@ -166,46 +171,46 @@ graph TD
     classDef start fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
 
     %% PHASE 1: FRONTEND LOGIC
-    subgraph P1 [Phase 1: Frontend Logic]
+    subgraph Logic [Phase 1: Frontend Logic]
         Start((User)):::start
         Save[Click Save Button]:::component
         Check[Instance Handler Checks Rules]:::component
         Usage[Usage Detection Service]:::component
         Decide{User Decision}:::decision
 
-        Start --> Save;
-        Save --> Check;
-        Check --> Usage;
-        Usage --> Decide;
+        Start --> Save
+        Save --> Check
+        Check --> Usage
+        Usage --> Decide
     end
 
     %% PHASE 2: BACKEND EXECUTION
-    subgraph P2 [Phase 2: Backend Updates]
+    subgraph Backend [Phase 2: Backend Updates]
         Snap[1. Create or Update Snapshot]:::component
         Refs[2. Update Complaint References]:::component
         Return[3. Return Updated Entity]:::component
 
-        Snap --> Refs;
-        Refs --> Return;
+        Snap --> Refs
+        Refs --> Return
     end
 
     %% PHASE 3: FRONTEND SYNC
-    subgraph P3 [Phase 3: Frontend Sync]
+    subgraph Sync [Phase 3: Frontend Sync]
         Reload[Reload Complaint Data]:::component
         UI[Update UI and Flags]:::component
         
-        Reload --> UI;
+        Reload --> UI
     end
 
     %% CONNECTIONS
-    Decide -- "Update All or Specific" --> Snap;
-    Decide -- "No Usage Detected" --> Snap;
-    Return --> Reload;
+    Decide -- "Update All or Specific" --> Snap
+    Decide -- "No Usage Detected" --> Snap
+    Return --> Reload
 
-    %% STYLING - Semicolons added to prevent parsing errors
-    style P1 fill:#D2B48C,stroke:#333,stroke-width:2px;
-    style P2 fill:#C19A6B,stroke:#333,stroke-width:2px;
-    style P3 fill:#D2B48C,stroke:#333,stroke-width:2px;
+    %% STYLING (Darker Beige/Brown Palette)
+    style Logic fill:#D2B48C,stroke:#333,stroke-width:2px
+    style Backend fill:#C19A6B,stroke:#333,stroke-width:2px
+    style Sync fill:#D2B48C,stroke:#333,stroke-width:2px
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
