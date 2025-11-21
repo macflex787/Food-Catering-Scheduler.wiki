@@ -1300,3 +1300,59 @@ All complaints need to sync to current snapshot
 - Preserves involvement flags during sync
 
 ---
+
+# 6. Implementation Guide for New Modules
+
+This section provides step-by-step instructions for integrating entity usage detection into other modules such as **Warrant**, **Citation**, **Use of Force**, **Arrest**, etc.
+
+---
+
+## 6.1 Overview
+
+To add entity usage detection to a new module, you must implement:
+
+- **Frontend**
+  - Create a service implementing `IEntityUsageDetector`
+- **Backend**
+  - Add API endpoints for usage detection and entity reference updates
+- **Integration**
+  - Register the new usage-detection service inside `EntityInstanceHandlerService`
+- **Testing**
+  - Validate snapshot/branch behavior and selective updates
+
+---
+
+## 6.2 Frontend Implementation
+
+### Step 1: Create Usage Detector Service
+
+**File:**  
+`src/app/[module]/services/[module]-entity-usage.service.ts`
+
+### Step 2: Register Service in Instance Handler
+**File:** 
+`src/app/entity/services/instance-handler.service.ts`
+
+### Step 3: Provide Service in Module
+**File:** 
+`src/app/warrant/warrant.module.ts`
+
+---
+
+## 6.3 Backend Implementation
+
+### Step 1: Add Data Model (if needed) (TEI.LawEnforcement.DataModels repo)
+If your module has custom entity references, update the model:
+
+**File:** 
+`TEI.LawEnforcement.DataModels/RMS/Warrant.cs`
+
+### Step 2: Add Collection Methods
+
+**File:** 
+`DataAccess/Facades/WarrantCollection.cs`
+
+### Step 3: Add Controller Endpoints
+
+**File:** 
+`WebApi/Controllers/WarrantController.cs`
