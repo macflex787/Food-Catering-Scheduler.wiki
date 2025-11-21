@@ -360,36 +360,3 @@ Branching allows complaint-specific edits to expired entities without affecting 
 * **Multiple complaints** reference different versions of the same entity.
 * An officer needs to update entity info for **one specific complaint**.
 * **Historical accuracy** must be preserved for other records.
-
-#### Visualizing a Branch
-*A branch creates a parallel, isolated copy of an entity solely for one context.*
-
-```mermaid
-graph TD
-    %% STYLING DEFINITIONS
-    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
-    classDef current fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:rect;
-    classDef branch fill:#000,stroke:#fff,stroke-width:1px,color:white,stroke-dasharray: 5 5;
-
-    subgraph Timeline [Main Entity Timeline]
-        direction TB
-        V1[Snapshot V1<br/>(Expired)]:::component
-        V2[Snapshot V2<br/>(Current)]:::current
-        
-        V1 --> V2
-    end
-
-    subgraph Context [Complaint Context]
-        direction TB
-        Branch[Branch V1-B<br/>(Isolated Copy)]:::branch
-    end
-
-    %% LINKING
-    V1 -.->|Edit in Complaint| Branch
-
-    %% STYLING (Tan/Brown Background)
-    style Timeline fill:#C19A6B,stroke:#333,stroke-width:2px;
-    style Context fill:#D2B48C,stroke:#333,stroke-width:2px;
-
-    %% FORCE BLACK ARROWS
-    linkStyle default stroke:#000,stroke-width:2px,fill:none;
