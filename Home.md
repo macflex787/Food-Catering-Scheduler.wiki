@@ -210,4 +210,3 @@ graph TD
     %% STYLING (Darker Beige/Brown Palette)
     style Logic fill:#D2B48C,stroke:#333,stroke-width:2px
     style Backend fill:#C19A6B,stroke:#333,stroke-width:2px
-    style
