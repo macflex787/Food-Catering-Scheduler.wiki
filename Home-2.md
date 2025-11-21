@@ -8,11 +8,14 @@ graph TD
     subgraph FE [Frontend Flow]
         direction TB
         User((User)):::actor
-        UI["Entity Search /\nDetails Component"]:::component
-        Context["Entity Context Service\n(State Management)"]:::component
-        Data["Entity Data Service\n(API Calls)"]:::component
-        Handler["Entity Instance Handler\n(Orchestrates Save/Update)"]:::component
-        Detectors["Usage Detectors\n(Checks Usage)"]:::component
+        
+        %% MODIFIED LINE BELOW: Added quotes and <br/> tag
+        UI["Entity Search /<br/>Details Component"]:::component
+        
+        Context["Entity Context Service<br/>(State Management)"]:::component
+        Data["Entity Data Service<br/>(API Calls)"]:::component
+        Handler["Entity Instance Handler<br/>(Orchestrates Save/Update)"]:::component
+        Detectors["Usage Detectors<br/>(Checks Usage)"]:::component
         APIReq[Backend API Request]:::component
 
         User --> UI
@@ -27,8 +30,8 @@ graph TD
     subgraph BE [Backend Flow]
         direction TB
         Controller[Controller Receives Request]:::component
-        Factory["EntityFactory\n(Business Logic)"]:::component
-        Facades["Facades\n(MongoDB Operations)"]:::component
+        Factory["EntityFactory<br/>(Business Logic)"]:::component
+        Facades["Facades<br/>(MongoDB Operations)"]:::component
         Response[Return Updated Entity]:::component
 
         Controller --> Factory
@@ -45,6 +48,4 @@ graph TD
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
-
-
 ```
