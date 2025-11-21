@@ -1406,7 +1406,7 @@ constructor(
 
 ---
 
-# End of Wiki Document
+End of Wiki Document
 
 **Document Version:** 1.0
 
