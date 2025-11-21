@@ -103,10 +103,13 @@ graph TD
     DAL --> EntCol
     DAL --> CompCol
 
-    %% Styling Subgraphs (Light grey background to contrast with black nodes)
+%% Styling Subgraphs (Light grey so black arrows and nodes stand out)
     style FE fill:#f9f9f9,stroke:#333,stroke-width:2px
     style BE fill:#f0f0f0,stroke:#333,stroke-width:2px
     style DB fill:#e6ffe6,stroke:#333,stroke-width:2px
+
+    %% FORCE BLACK ARROWS
+    linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
 
 ### 2.2 Component Relationships
