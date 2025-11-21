@@ -281,6 +281,7 @@ Each entity snapshot contains:
   coreInfoHash: "hash-of-core-fields",
   // Entity-specific data (firstName, lastName, etc.)
 }
+```
 
 #### Key Rules
 * **One Current Snapshot Per Entity:** Only one snapshot can have `expired: false` per `groupingId`.
