@@ -29,7 +29,7 @@ graph TD
         Opt1["Update All -> All complaints<br/> get new Snapshot ID"]:::component
         
         %% (UPDATED WRAPPING)
-        Opt2["Select Specific -><br/>Only chosen complaints updated"]:::component
+        Opt2["Select Specific -><br/>Only chosen complaints<br/> updated"]:::component
 
         %% Connections
         Start --> Save;
