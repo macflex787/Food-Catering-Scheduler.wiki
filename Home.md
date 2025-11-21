@@ -103,6 +103,9 @@ graph TD
     style FE fill:#D2B48C,stroke:#333,stroke-width:2px
     style BE fill:#C19A6B,stroke:#333,stroke-width:2px
     style DB fill:#BDB76B,stroke:#333,stroke-width:2px
+
+    %% FORCE BLACK ARROWS
+    linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
 
 ### 2.2 Component Relationships
