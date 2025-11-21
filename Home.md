@@ -48,20 +48,13 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 ## 2. High-Level Architecture Overview
 
 ### 2.1 System Architecture
-## 2. High-Level Architecture Overview
-
-### 2.1 System Architecture
-
-## 2. High-Level Architecture Overview
-
-### 2.1 System Architecture
 
 ```mermaid
 graph TD
-    %% Nodes Styling
-    classDef angular fill:#dd0031,stroke:#333,stroke-width:2px,color:white;
-    classDef net fill:#512bd4,stroke:#333,stroke-width:2px,color:white;
-    classDef db fill:#4db33d,stroke:#333,stroke-width:2px,color:white;
+    %% Nodes Styling - Changed color:white to color:black here
+    classDef angular fill:#dd0031,stroke:#333,stroke-width:2px,color:black;
+    classDef net fill:#512bd4,stroke:#333,stroke-width:2px,color:black;
+    classDef db fill:#4db33d,stroke:#333,stroke-width:2px,color:black;
     classDef component fill:#fff,stroke:#333,stroke-width:1px;
 
     subgraph FE [Frontend - Angular]
