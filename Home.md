@@ -521,3 +521,5 @@ When entity usage is detected, a dialog appears:
 │                                  [Cancel] [Continue & Save] │
 └─────────────────────────────────────────────────────────────┘
 ```
+**Key Rule**: Selective updates **always create snapshots** regardless of threshold, ensuring non-selected complaints remain on the old version.
+
