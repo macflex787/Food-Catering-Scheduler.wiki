@@ -50,7 +50,6 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 
 ```mermaid
 graph TD
-    
     classDef angular fill:#dd0031,stroke:#fff,stroke-width:2px,color:white;
     classDef net fill:#512bd4,stroke:#fff,stroke-width:2px,color:white;
     classDef db fill:#4db33d,stroke:#fff,stroke-width:2px,color:white;
@@ -132,7 +131,6 @@ Incidents")]:::db
 
 ```mermaid
 graph TD
-    %% STYLING DEFINITIONS (Black Background / White Text)
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
     classDef actor fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
 
@@ -141,7 +139,6 @@ graph TD
         direction TB
         User((User)):::actor
         
-        %% MODIFIED LINE BELOW: Added quotes and <br/> tag
         UI["Entity Search /<br/>Details Component"]:::component
         
         Context["Entity Context Service<br/>(State Management)"]:::component
@@ -188,7 +185,6 @@ Entity Save Flow
 
 ```mermaid
 graph TD
-    %% STYLING DEFINITIONS
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
     classDef decision fill:#000,stroke:#fff,stroke-width:1px,color:white,shape:rhombus;
     classDef start fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
@@ -203,20 +199,17 @@ graph TD
         
         %% Logic Fork
         Check{Instance Handler Checks}:::decision
-        
-        %% Detailed Conditions (UPDATED WRAPPING)
+          
         Cond1["If Expired -> Branch<br/>(Complaint Context)"]:::component
         Cond2["If Within Threshold -><br/>Update In-Place"]:::component
         Cond3["If Past Threshold -><br/>Create New Snapshot"]:::component
         
-        %% Usage Detection (UPDATED WRAPPING)
         Usage["Usage Detection:<br/>Find all complaints using<br/> this entity"]:::component
         
         %% User Decision
         Decide{User Decision}:::decision
         Opt1["Update All -> All complaints<br/> get new Snapshot ID"]:::component
         
-        %% (UPDATED WRAPPING)
         Opt2["Select Specific -><br/>Only chosen complaints<br/> updated"]:::component
 
         %% Connections
@@ -226,7 +219,6 @@ graph TD
         Check --> Cond2;
         Check --> Cond3;
         
-        %% ONLY Cond2 and Cond3 go to Usage Detection now
         Cond2 & Cond3 --> Usage;
         
         Usage --> Decide;
@@ -239,10 +231,9 @@ graph TD
     %% ---------------------------------------------------------
     subgraph P2 [Phase 2: Backend Updates]
         direction TB
-        %% (UPDATED WRAPPING)
+
         Step1["1. Create/Update<br/>Entity Snapshot"]:::component
         
-        %% (UPDATED WRAPPING & TEXT)
         Step2["2. Update Complaint<br/> References (Involved Entities,)<br/> Incidents, Officers)"]:::component
         
         Step3["3. Return Updated Entity"]:::component
@@ -274,9 +265,6 @@ graph TD
     Opt2 --> Step1;
     Step3 --> Sync1;
 
-    %% ---------------------------------------------------------
-    %% STYLING
-    %% ---------------------------------------------------------
     style P1 fill:#D2B48C,stroke:#333,stroke-width:2px;
     style P2 fill:#C19A6B,stroke:#333,stroke-width:2px;
     style P3 fill:#D2B48C,stroke:#333,stroke-width:2px;
