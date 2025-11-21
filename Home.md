@@ -213,7 +213,7 @@ graph TD
     subgraph P2 [Phase 2: Backend Updates]
         direction TB
         Step1["1. Create/Update Entity Snapshot"]:::component
-        Step2["2. Update Complaint References<br/>(Involved, Incidents, Officers)"]:::component
+        Step2["2. Update Complaint References<br/>(Involved Entities, Incidents, Officers)"]:::component
         Step3["3. Return Updated Entity"]:::component
 
         Step1 --> Step2;
