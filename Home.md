@@ -301,6 +301,6 @@ The system uses a time-based threshold to determine whether to:
 | Environment | Duration |
 | :--- | :--- |
 | **Testing** | 5 minutes (0.083 hours) |
-| **Production** | 7 days |
+| **Production** | 7 days (Not Finalized) |
 
 **Code Location:** `EntitySnapshotExtensions.cs`
