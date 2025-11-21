@@ -140,7 +140,10 @@ graph TD
     subgraph FE [Frontend Flow]
         direction TB
         User((User)):::actor
-        UI[Entity Search / Details Component]:::component
+        
+        %% MODIFIED LINE BELOW: Added quotes and <br/> tag
+        UI["Entity Search /<br/>Details Component"]:::component
+        
         Context["Entity Context Service<br/>(State Management)"]:::component
         Data["Entity Data Service<br/>(API Calls)"]:::component
         Handler["Entity Instance Handler<br/>(Orchestrates Save/Update)"]:::component
