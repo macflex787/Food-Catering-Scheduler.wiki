@@ -746,7 +746,6 @@ Use selective updates when you want to:
 
 #### Frontend
 
-##### Entity Base Model
 ```typescript
 // Entity base model (@tei/le-data-models)
 export class Entity {
@@ -797,4 +796,71 @@ export interface EntityUsageRecord {
   metadata?: any;
 }
 
+```
+#### Backend
+
+```typescript
+// Entity.cs
+public class Entity : IAuditData, IDataHash
+{
+    [BsonId, BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; set; }
+
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string GroupingId { get; set; }
+
+    public string Type { get; set; }
+    public string CoreInfoHash { get; set; }
+    public string DataHash { get; set; }
+    
+    [BsonDefaultValue(false)] 
+    public bool Expired { get; set; }
+
+    [BsonDefaultValue(false)]
+    public bool IsBranch { get; set; }
+
+    [BsonRepresentation(BsonType.ObjectId), BsonIgnoreIfNull]
+    public string BranchedFromSnapshotId { get; set; }
+
+    [BsonRepresentation(BsonType.ObjectId), BsonIgnoreIfNull]
+    public string BranchComplaintId { get; set; }
+
+    [BsonIgnoreIfNull]
+    public string BranchComplaintNumber { get; set; }
+
+    public string CreatedBy { get; set; }
+    public DateTime CreatedDate { get; set; }
+    public string UpdatedBy { get; set; }
+    public DateTime? UpdatedDate { get; set; }
+}
+
+// Person.cs (extends Entity)
+public class Person : Entity, IName
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public string MiddleName { get; set; }
+    public DateTime? Dob { get; set; }
+    public string Ssn { get; set; }
+    public List<Location> Locations { get; set; }
+    public List<Phone> Phones { get; set; }
+    // ... additional fields
+}
+
+// Request models
+public class UpdateEntityReferencesRequest
+{
+    public string OldEntityId { get; set; }
+    public string NewEntityId { get; set; }
+    public string GroupingId { get; set; }
+    public List<string> SelectedComplaintIds { get; set; }
+}
+
+public class BranchSnapshotRequest
+{
+    public string CurrentSnapshotId { get; set; }
+    public string ComplaintId { get; set; }
+    public string EntityType { get; set; }
+    public object UpdatedEntityData { get; set; }
+}
 ```
