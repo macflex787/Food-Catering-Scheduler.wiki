@@ -173,7 +173,7 @@ graph TD
     %% ---------------------------------------------------------
     %% PHASE 1: FRONTEND LOGIC
     %% ---------------------------------------------------------
-    subgraph P1 [Phase 1: Frontend Logic & Checks]
+    subgraph P1 [Phase 1: Frontend Logic ]
         direction TB
         Start((User Edits)):::start
         Save[Save Button Clicked]:::component
