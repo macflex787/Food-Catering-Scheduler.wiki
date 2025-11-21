@@ -191,9 +191,9 @@ graph TD
     %% PHASE 2: BACKEND EXECUTION
     subgraph Backend [2. Backend Updates]
         direction TB
-        BE_Snap[1. Create/Update Snapshot]:::component
-        BE_Ref[2. Update Complaint References<br/>(Involved, Incidents, Officers)]:::component
-        BE_Ret[3. Return Updated Entity]:::component
+        BE_Snap["1. Create/Update Snapshot"]:::component
+        BE_Ref["2. Update Complaint References<br/>(Involved, Incidents, Officers)"]:::component
+        BE_Ret["3. Return Updated Entity"]:::component
 
         BE_Snap --> BE_Ref
         BE_Ref --> BE_Ret
@@ -201,8 +201,8 @@ graph TD
 
     %% PHASE 3: FRONTEND SYNC
     subgraph Sync [3. Frontend Sync]
-        FE_Reload[Reload Complaint Data]:::component
-        FE_UI[Update UI & Flags]:::component
+        FE_Reload["Reload Complaint Data"]:::component
+        FE_UI["Update UI & Flags"]:::component
         
         FE_Reload --> FE_UI
     end
