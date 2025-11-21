@@ -1374,3 +1374,15 @@ If your module has custom entity references, update the model:
 | **POST** | `/api/entity/all/paging` | Search entities with filters |
 | **GET** | `/api/entity/history/paging?primaryGroupingId={id}` | Get entity history with complaint context |
 | **GET** | `/api/entity/getEntitiesByIds?id[]={ids}` | Get multiple entities by IDs |
+
+#### Complaint Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/api/complaint/findByEntityGroupingId/{groupingId}` | Find complaints using an entity |
+| **POST** | `/api/complaint/updateEntityReferencesAfterSnapshot` | Update entity references after snapshot creation |
+| **POST** | `/api/complaint/updateEntityReferencesWithGrouping` | Sync complaints to current snapshot |
+| **POST** | `/api/complaint/search` | Search complaints |
+| **GET** | `/api/complaint?id={id}&complaintNumber={number}` | Get complaint by ID or number |
+| **POST** | `/api/complaint/save` | Save complaint |
+
