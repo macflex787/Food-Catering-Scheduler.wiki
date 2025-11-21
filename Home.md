@@ -261,9 +261,23 @@ graph TD
 
 #### What Are Snapshots?
 Entities in TrackCrime use a snapshot-based versioning system. Instead of directly overwriting entity data, the system creates new "snapshots" (copies) at specific points in time. This provides:
-
 * **Complete audit trail:** Every change is preserved.
 * **Historical accuracy:** Past records reference the entity data as it existed at that time.
 * **Data integrity:** Prevents unintended changes to historical records.
 
+#### Snapshot Structure
+Each entity snapshot contains:
 
+```typescript
+{
+  id: "unique-snapshot-id",           // Unique to this specific snapshot
+  groupingId: "shared-entity-id",     // Links all snapshots of same entity
+  expired: false,                     // true = superseded, false = current
+  createdDate: "2025-01-15T10:00:00Z",
+  updatedDate: "2025-01-15T10:05:00Z",
+  createdBy: "John Doe",
+  updatedBy: "Jane Smith",
+  dataHash: "hash-of-entity-data",
+  coreInfoHash: "hash-of-core-fields",
+  // Entity-specific data (firstName, lastName, etc.)
+}
