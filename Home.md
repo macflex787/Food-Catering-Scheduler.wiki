@@ -51,11 +51,15 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 
 ```mermaid
 graph TD
-    %% Nodes Styling
-    classDef angular fill:#dd0031,stroke:#333,stroke-width:2px,color:white;
-    classDef net fill:#512bd4,stroke:#333,stroke-width:2px,color:white;
-    classDef db fill:#4db33d,stroke:#333,stroke-width:2px,color:white;
-    classDef component fill:#fff,stroke:#333,stroke-width:1px;
+    %% Nodes Styling - High Contrast (Black Backgrounds / White Text)
+    
+    %% The colored nodes (Angular, .NET, DB) keep their color but get White Text
+    classDef angular fill:#dd0031,stroke:#fff,stroke-width:2px,color:white;
+    classDef net fill:#512bd4,stroke:#fff,stroke-width:2px,color:white;
+    classDef db fill:#4db33d,stroke:#fff,stroke-width:2px,color:white;
+    
+    %% The generic components are now Black Background with White Text
+    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
 
     subgraph FE [Frontend - Angular]
         direction TB
@@ -99,7 +103,7 @@ graph TD
     DAL --> EntCol
     DAL --> CompCol
 
-    %% Styling Subgraphs
+    %% Styling Subgraphs (Light grey background to contrast with black nodes)
     style FE fill:#f9f9f9,stroke:#333,stroke-width:2px
     style BE fill:#f0f0f0,stroke:#333,stroke-width:2px
     style DB fill:#e6ffe6,stroke:#333,stroke-width:2px
