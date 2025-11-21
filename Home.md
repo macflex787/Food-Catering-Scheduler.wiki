@@ -301,6 +301,43 @@ The system uses a time-based threshold to determine whether to:
 | Environment | Duration |
 | :--- | :--- |
 | **Testing** | 5 minutes (0.083 hours) |
-| **Production** | 7 days (Not Finalized) |
+| **Production** | 7 days (TBD) |
 
 **Code Location:** `EntitySnapshotExtensions.cs`
+
+#### How It Works
+
+```mermaid
+graph TD
+    %% STYLING DEFINITIONS
+    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
+    classDef decision fill:#000,stroke:#fff,stroke-width:1px,color:white,shape:rhombus;
+
+    subgraph Logic [Snapshot Logic Flow]
+        direction TB
+        Check{Time < Threshold?}:::decision
+        
+        %% YES PATH
+        Yes["YES: Update in-place<br/>(Same snapshot ID)"]:::component
+
+        %% NO PATH sequence
+        No["NO: Create new snapshot"]:::component
+        Step1["1. Expire old snapshot<br/>(expired = true)"]:::component
+        Step2["2. Create new snapshot<br/>(new ID, expired = false)"]:::component
+        Step3["3. Update all references"]:::component
+
+        %% CONNECTIONS
+        Check -->|Yes| Yes;
+        Check -->|No| No;
+        
+        No --> Step1;
+        Step1 --> Step2;
+        Step2 --> Step3;
+    end
+
+    %% STYLING (Tan/Brown Background)
+    style Logic fill:#C19A6B,stroke:#333,stroke-width:2px;
+
+    %% FORCE BLACK ARROWS
+    linkStyle default stroke:#000,stroke-width:2px,fill:none;
+```
