@@ -617,9 +617,9 @@ You'll see a banner at the top of the entity edit page:
 │ record or other complaints.                                  │
 └──────────────────────────────────────────────────────────────┘
 ```
-## 4.6 Selective Updates
+### 4.6 Selective Updates
 
-### When to Use
+#### When to Use
 Use selective updates when you want to:
 
 - Update only recent complaints
@@ -1359,11 +1359,11 @@ If your module has custom entity references, update the model:
 
 ---
 
-## 7. Appendix
+# 7. Appendix
 
-### 7.1 API Endpoint Reference
+## 7.1 API Endpoint Reference
 
-#### Entity Endpoints
+### Entity Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -1375,7 +1375,7 @@ If your module has custom entity references, update the model:
 | **GET** | `/api/entity/history/paging?primaryGroupingId={id}` | Get entity history with complaint context |
 | **GET** | `/api/entity/getEntitiesByIds?id[]={ids}` | Get multiple entities by IDs |
 
-#### Complaint Endpoints
+### Complaint Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -1386,9 +1386,9 @@ If your module has custom entity references, update the model:
 | **GET** | `/api/complaint?id={id}&complaintNumber={number}` | Get complaint by ID or number |
 | **POST** | `/api/complaint/save` | Save complaint |
 
-### 7.2 Usage Detection Configuration
+## 7.2 Usage Detection Configuration
 
-#### Registering Usage Detectors
+### Registering Usage Detectors
 **File:** `src/app/entity/services/instance-handler.service.ts`
 
 ```typescript
