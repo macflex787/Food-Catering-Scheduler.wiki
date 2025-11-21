@@ -1,3 +1,4 @@
+```mermaid
 graph TD
     %% STYLING DEFINITIONS
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
@@ -15,18 +16,20 @@ graph TD
         %% Logic Fork
         Check{Instance Handler Checks}:::decision
         
-        %% Detailed Conditions
-        Cond1["If Expired -> Branch (Complaint Context)"]:::component
-        Cond2["If Within Threshold -> Update In-Place"]:::component
-        Cond3["If Past Threshold -> Create New Snapshot"]:::component
+        %% Detailed Conditions (UPDATED WRAPPING)
+        Cond1["If Expired -> Branch<br/>(Complaint Context)"]:::component
+        Cond2["If Within Threshold -><br/>Update In-Place"]:::component
+        Cond3["If Past Threshold -><br/>Create New Snapshot"]:::component
         
-        %% Usage Detection
-        Usage["Usage Detection: Find all complaints using entity"]:::component
+        %% Usage Detection (UPDATED WRAPPING)
+        Usage["Usage Detection:<br/>Find all complaints using entity"]:::component
         
         %% User Decision
         Decide{User Decision}:::decision
         Opt1["Update All -> All complaints get new Snapshot ID"]:::component
-        Opt2["Select Specific -> Only chosen complaints updated"]:::component
+        
+        %% (UPDATED WRAPPING)
+        Opt2["Select Specific -><br/>Only chosen complaints updated"]:::component
 
         %% Connections
         Start --> Save;
@@ -48,8 +51,12 @@ graph TD
     %% ---------------------------------------------------------
     subgraph P2 [Phase 2: Backend Updates]
         direction TB
-        Step1["1. Create/Update Entity Snapshot"]:::component
-        Step2["2. Update Complaint References<br/>(Involved, Incidents, Officers)"]:::component
+        %% (UPDATED WRAPPING)
+        Step1["1. Create/Update<br/>Entity Snapshot"]:::component
+        
+        %% (UPDATED WRAPPING & TEXT)
+        Step2["2. Update Complaint References<br/>(Involved Entities, Incidents, Officers)"]:::component
+        
         Step3["3. Return Updated Entity"]:::component
 
         Step1 --> Step2;
@@ -88,3 +95,4 @@ graph TD
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
+```
