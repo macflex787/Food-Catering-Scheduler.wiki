@@ -523,3 +523,96 @@ When entity usage is detected, a dialog appears:
 ```
 **Key Rule**: Selective updates **always create snapshots** regardless of threshold, ensuring non-selected complaints remain on the old version.
 
+## **4. User Guide**
+
+### **4.1 Searching for Entities**
+
+#### **Basic Search**
+
+1. Navigate to **Entity Search** page
+2. Use filters:
+   - **Entity Type**: Person, Business, Staff, etc.
+   - **Keywords**: Name, address, or other identifying info
+3. Click **Search**
+
+#### **Fuzzy Search (Optional)**
+
+For finding entities with potential typos or variations:
+
+1. Check the **"Use Fuzzy Matching"** checkbox
+2. Enter search term (e.g., "Jon Doe" will find "John Doe")
+3. Click **Search**
+
+**Note**: Fuzzy search uses MongoDB Atlas Search and may return more results but with lower precision.
+
+### **4.2 Creating New Entities**
+
+1. Click **"+"** button on Entity Search page
+2. Select **Entity Type** from dropdown
+3. Fill in required fields
+4. Click **Save & Select** (if adding to complaint) or **Save**
+
+### **4.3 Editing Entities**
+
+#### **From Entity Search**
+1. Locate entity in search results
+2. Click **Edit** icon (pencil)
+3. Make changes
+4. Click **Save**
+
+#### **From Complaint Context**
+1. Navigate to complaint → Involved Entities / Victims / Suspects
+2. Click **Edit Entity** icon on entity row
+3. Make changes
+4. System detects if entity is expired and handles appropriately
+
+### **4.4 Understanding Entity History**
+
+#### **Viewing History**
+
+1. Find entity in Entity Search
+2. Click **History** icon (clock)
+3. View timeline of all snapshots
+
+#### **History Timeline Elements**
+
+**Main Timeline Snapshots:**
+- **Green (Current)**: Active, unexpired snapshot
+- **Red (Expired)**: Superseded by newer snapshot
+
+**Branched Snapshots:**
+- **Orange with branch icon**: Complaint-specific edit
+- **Complaint link**: Click to view associated complaint
+- **Status badge**: 
+  - "Currently Used" = Complaint still references this branch
+  - "Superseded" = Complaint moved to newer branch
+
+**Audit Information:**
+- Hover over **info icon** (ℹ️) to see:
+  - Created by / Updated by
+  - Created date / Updated date
+
+### **4.5 Working with Expired Entities**
+
+#### **Scenario: Editing Expired Entity from Complaint**
+
+When you click "Edit Entity" on an expired entity in a complaint:
+
+**What Happens:**
+1. System detects entity is expired
+2. System detects you're editing from complaint context
+3. Automatically creates a **complaint-specific branch**
+4. Your edits only affect this complaint
+5. Other complaints remain unchanged
+
+**Visual Indicator:**
+
+You'll see a banner at the top of the entity edit page:
+```
+┌──────────────────────────────────────────────────────────────┐
+│ ├─ Complaint-Specific Version                                │
+│                                                              │
+│ This is a complaint-specific edit. Changes made here only    │
+│ affect this complaint and do not impact the main entity      │
+│ record or other complaints.                                  │
+└──────────────────────────────────────────────────────────────┘
