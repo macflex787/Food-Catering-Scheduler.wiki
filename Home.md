@@ -410,3 +410,116 @@ Usage detection identifies where an entity is referenced across the entire appli
 The system uses a universal interface-based architecture to decouple the core entity system from specific modules (like Complaints or Warrants).
 
 * **Interface:** `IEntityUsageDetector`
+
+
+**Current Implementations:**
+- ✅ `ComplaintEntityUsageService` (Complaints module)
+- 🔲 `WarrantUsageService` (To be implemented)
+- 🔲 `UseOfForceUsageService` (To be implemented)
+
+#### **Usage Detection Flow**
+```
+User clicks "Save" on entity
+    ↓
+Instance Handler checks for existing entity
+    ↓
+Queries all registered usage detectors:
+  - ComplaintEntityUsageService.getEntityUsage(groupingId)
+  - WarrantUsageService.getEntityUsage(groupingId)  [future]
+    ↓
+Aggregates results:
+  {
+    moduleType: "Complaints",
+    totalUsage: 3,
+    records: [
+      { recordNumber: "25-000123", usages: ["Victim in Incident #1"] },
+      { recordNumber: "25-000124", usages: ["Suspect in Incident #2"] }
+    ]
+  }
+    ↓
+If usage > 0:
+  - Show warning dialog
+  - User chooses update strategy
+```
+
+#### **Update Orchestration**
+
+After user decision, the system orchestrates updates across all modules:
+
+**Scenario 1: Snapshot Created (ID changed)**
+```
+Old Entity ID: abc123 → New Entity ID: def456
+
+Update Process:
+1. ComplaintCollection.UpdateEntityReferencesWithGrouping()
+   - Updates involvedEntities[].id
+   - Updates incidents[].victims[].linkedEntityId
+   - Updates incidents[].suspects[].linkedEntityId
+   - Updates participatingStaffs[].linkedEntityId
+
+2. WarrantCollection.UpdateEntityReferences()  [future]
+   - Updates defendants[].linkedEntityId
+```
+
+**Scenario 2: In-Place Update (Same ID)**
+```
+Entity ID: abc123 (unchanged)
+
+Update Process:
+1. MongoDB replaces entity document
+2. No reference updates needed (ID didn't change)
+3. All complaints automatically see new data
+```
+
+### **3.5 Selective Updates**
+
+#### **What Are Selective Updates?**
+
+Selective updates give users **granular control** over which complaints receive entity changes. Instead of forcing an "all or nothing" approach, users can choose specific complaints to update.
+
+#### **Use Cases**
+
+1. **Partial Information Update**: Officer learns suspect's middle name but only wants to update the most recent complaint
+2. **Sensitive Changes**: Name change should apply to new complaints but preserve historical records
+3. **Data Correction**: Fix typo in one complaint without affecting closed cases
+
+#### **User Interface**
+
+When entity usage is detected, a dialog appears:
+```
+┌─────────────────────────────────────────────────────────────┐
+│ ⚠️  Entity In Use - Choose Update Strategy                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│ John Doe                                                     │
+│ Used in 3 place(s) across 1 module(s)                       │
+│                                                              │
+│ ○ Update All (3 complaints)                                 │
+│   Apply changes to all complaints using this entity         │
+│                                                              │
+│ ● Select Specific Complaints                                │
+│   Choose which complaints should receive updates            │
+│                                                              │
+│ ─────────────────────────────────────────────────────────── │
+│                                                              │
+│ Select Complaints to Update:                                │
+│                                                              │
+│ ☑ All (3 selected)                         3 of 3 selected  │
+│                                                              │
+│ ☑ Complaint 25-000123                                       │
+│   • Victim in Incident #1                                   │
+│                                                              │
+│ ☑ Complaint 25-000124                                       │
+│   • Suspect in Incident #2                                  │
+│   • Officer (Primary Investigating Officer)                 │
+│                                                              │
+│ ☐ Complaint 25-000098                                       │
+│   • Involved Entity (no specific role)                      │
+│                                                              │
+│ ─────────────────────────────────────────────────────────── │
+│                                                              │
+│ ⚠️ Saving will update this entity in 2 selected complaint(s)│
+│                                                              │
+│                                   [Cancel] [Continue & Save] │
+└─────────────────────────────────────────────────────────────┘
+```
