@@ -1303,7 +1303,7 @@ All complaints need to sync to current snapshot
 
 # 6. Implementation Guide for New Modules
 
-This section provides step-by-step instructions for integrating entity usage detection into other modules such as **Warrant**, **Citation**, **Use of Force**, **Arrest**, etc.
+This section provides step-by-step instructions for integrating entity usage detection into other modules such as **Warrant**, **Citation**, etc.
 
 ---
 
