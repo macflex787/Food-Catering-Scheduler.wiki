@@ -29,7 +29,7 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 * **QA/Testing:** Team members responsible for validating entity behavior across different scenarios
 
 1.4 Key Terminology
-## 1.4 Key Terminology
+### 1.4 Key Terminology
 
 | Term | Definition |
 | :--- | :--- |
