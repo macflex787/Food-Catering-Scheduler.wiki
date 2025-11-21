@@ -415,7 +415,7 @@ The system uses a universal interface-based architecture to decouple the core en
 **Current Implementations:**
 - ✅ `ComplaintEntityUsageService` (Complaints module)
 - 🔲 `WarrantUsageService` (To be implemented)
-- 🔲 `UseOfForceUsageService` (To be implemented)
+- 🔲 `CitationUsageService` (To be implemented)
 
 #### **Usage Detection Flow**
 ```
@@ -488,38 +488,36 @@ Selective updates give users **granular control** over which complaints receive 
 When entity usage is detected, a dialog appears:
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ ⚠️  Entity In Use - Choose Update Strategy                  │
+│      Entity In Use - Choose Update Strategy                 │
 ├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│ John Doe                                                     │
+│                                                             │
+│ John Doe                                                    │
 │ Used in 3 place(s) across 1 module(s)                       │
-│                                                              │
+│                                                             │
 │ ○ Update All (3 complaints)                                 │
 │   Apply changes to all complaints using this entity         │
-│                                                              │
+│                                                             │
 │ ● Select Specific Complaints                                │
 │   Choose which complaints should receive updates            │
-│                                                              │
+│                                                             │
 │ ─────────────────────────────────────────────────────────── │
-│                                                              │
+│                                                             │
 │ Select Complaints to Update:                                │
-│                                                              │
-│ ☑ All (3 selected)                         3 of 3 selected  │
-│                                                              │
-│ ☑ Complaint 25-000123                                       │
-│   • Victim in Incident #1                                   │
-│                                                              │
-│ ☑ Complaint 25-000124                                       │
-│   • Suspect in Incident #2                                  │
-│   • Officer (Primary Investigating Officer)                 │
-│                                                              │
-│ ☐ Complaint 25-000098                                       │
-│   • Involved Entity (no specific role)                      │
-│                                                              │
+│                                                             │
+│ [x] Complaint 25-000123                                     │
+│     • Victim in Incident #1                                 │
+│                                                             │
+│ [x] Complaint 25-000124                                     │
+│     • Suspect in Incident #2                                │
+│     • Officer (Primary Investigating Officer)               │
+│                                                             │
+│ [ ] Complaint 25-000098                                     │
+│     • Involved Entity (no specific role)                      │
+│                                                             │
 │ ─────────────────────────────────────────────────────────── │
-│                                                              │
-│ ⚠️ Saving will update this entity in 2 selected complaint(s)│
-│                                                              │
-│                                   [Cancel] [Continue & Save] │
+│                                                             │
+│  Saving will update this entity in 2 selected complaint(s)  │
+│                                                             │
+│                                  [Cancel] [Continue & Save] │
 └─────────────────────────────────────────────────────────────┘
 ```
