@@ -1291,3 +1291,12 @@ All complaints need to sync to current snapshot
         • Complaint2: def (no change) ✅
         • Complaint3: bcd → def ✅
         • All complaints synced to current snapshot ✅
+```
+
+**Key Points:**
+- Handles complaints on different old snapshot versions
+- Syncs all to current snapshot by `groupingId`
+- Critical for in-place updates where ID doesn't change
+- Preserves involvement flags during sync
+
+---
