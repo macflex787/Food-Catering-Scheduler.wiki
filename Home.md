@@ -422,13 +422,15 @@ graph TD
     subgraph Workflow [Branch Creation Workflow]
         direction TB
         User((Start)):::start
-        Click[User clicks Edit on Expired Entity]:::component
         
-        Check["System Detects:<br/>1. Entity is Expired<br/>2. Complaint Context Present"]:::component
+        %% Added non-breaking spaces (&nbsp;) to force width
+        Click["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User clicks Edit on Expired Entity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]:::component
         
-        Action["Backend Creates Branch:<br/>1. Duplicate entity with edits<br/>2. Set isBranch=true, expired=true<br/>3. Store complaint context<br/>4. Update ONLY that complaint ref"]:::component
+        Check["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System Detects:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>1. Entity is Expired<br/>2. Complaint Context Present"]:::component
         
-        Result["Result:<br/>• Complaint uses new branch<br/>• Other complaints unchanged<br/>• Branch appears in history"]:::component
+        Action["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Backend Creates Branch:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>1. Duplicate entity with edits<br/>2. Set isBranch=true, expired=true<br/>3. Store complaint context<br/>4. Update ONLY that complaint ref"]:::component
+        
+        Result["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Result:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>• Complaint uses new branch<br/>• Other complaints unchanged<br/>• Branch appears in history"]:::component
 
         User --> Click;
         Click --> Check;
