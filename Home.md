@@ -800,7 +800,7 @@ export interface EntityUsageRecord {
 #### Backend
 
 ```typescript
-// Entity.cs
+// Entity.cs (TEI.LawEnforcement.DataModels)
 public class Entity : IAuditData, IDataHash
 {
     [BsonId, BsonRepresentation(BsonType.ObjectId)]
