@@ -360,3 +360,15 @@ Branching allows complaint-specific edits to expired entities without affecting 
 * **Multiple complaints** reference different versions of the same entity.
 * An officer needs to update entity info for **one specific complaint**.
 * **Historical accuracy** must be preserved for other records.
+#### Branch Characteristics
+```typescript
+{
+  id: "new-branch-id",
+  groupingId: "shared-entity-id",      // Same as parent
+  expired: true,                        // Always expired (not on main timeline)
+  isBranch: true,                       // Marks as branch
+  branchedFromSnapshotId: "parent-id",  // Tracks origin
+  branchComplaintId: "complaint-123",   // Which complaint uses this
+  branchComplaintNumber: "25-000456",   // For display in history
+  // ... entity data
+}
