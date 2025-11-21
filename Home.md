@@ -45,38 +45,3 @@ QA/Testing: Team members responsible for validating entity behavior across diffe
 | **Selective Update** | User choosing specific complaints to receive entity updates |
 | **Involvement Flags** | Attributes like `isVictim`, `isSuspect`, `isComplainant`, `isArrestee` that define an entity's role in a complaint |
 2. High-Level Architecture Overview
-
-## 1.4 Key Terminology
-
-- **Entity**
-  Any person, business, staff member, or organization tracked in the system
-
-- **Snapshot**
-  A point-in-time copy of an entity's data
-
-- **Grouping ID**
-  Unique identifier that links all snapshots of the same entity together
-
-- **Expired Entity**
-  An entity snapshot that has been superseded by a newer version
-
-- **Current Entity**
-  The most recent, unexpired snapshot of an entity (Expired = false)
-
-- **Branched Entity**
-  A complaint-specific copy of an entity that exists outside the main timeline
-
-- **Snapshot Threshold**
-  Time-based rule determining whether edits create a new snapshot (currently 5 minutes for testing, 7 days in production)
-
-- **In-Place Update**
-  Editing an entity within the threshold period, updating the existing snapshot
-
-- **Usage Detection**
-  System that identifies where an entity is referenced across modules
-
-- **Selective Update**
-  User choosing specific complaints to receive entity updates
-
-- **Involvement Flags**
-  Attributes like `isVictim`, `isSuspect`, `isComplainant`, `isArrestee` that define an entity's role in a complaint
