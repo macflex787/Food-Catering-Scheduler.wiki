@@ -1356,3 +1356,21 @@ If your module has custom entity references, update the model:
 
 **File:** 
 `WebApi/Controllers/WarrantController.cs`
+
+---
+
+## 7. Appendix
+
+### 7.1 API Endpoint Reference
+
+#### Entity Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| **POST** | `/api/entity/create` | Create new entity |
+| **POST** | `/api/entity/save?selectedComplaintIds[]=` | Save entity with selective updates |
+| **POST** | `/api/entity/branch-from-complaint` | Create branched snapshot for complaint |
+| **GET** | `/api/entity?id={id}` | Get entity by ID |
+| **POST** | `/api/entity/all/paging` | Search entities with filters |
+| **GET** | `/api/entity/history/paging?primaryGroupingId={id}` | Get entity history with complaint context |
+| **GET** | `/api/entity/getEntitiesByIds?id[]={ids}` | Get multiple entities by IDs |
