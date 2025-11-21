@@ -616,3 +616,35 @@ You'll see a banner at the top of the entity edit page:
 │ affect this complaint and do not impact the main entity      │
 │ record or other complaints.                                  │
 └──────────────────────────────────────────────────────────────┘
+## 4.6 Selective Updates
+
+### When to Use
+Use selective updates when you want to:
+
+- Update only recent complaints
+- Preserve historical accuracy for closed cases
+- Apply corrections to specific incidents
+
+---
+
+### Workflow
+
+1. **Edit entity as normal**
+2. **Click Save**
+3. **If entity is used in multiple places**, a dialog appears
+4. **Choose strategy:**
+    - **Update All:** All complaints get the changes
+    - **Select Specific:** Choose which complaints to update
+
+#### If "Select Specific":
+- Check boxes next to complaints to update
+- Click **Continue & Save**
+
+---
+
+### Result
+
+- [x] Selected complaints updated with new entity snapshot
+- [x] Non-selected complaints remain on old version
+- [x] Entity history shows which complaint uses which version
+
