@@ -616,6 +616,7 @@ You'll see a banner at the top of the entity edit page:
 │ affect this complaint and do not impact the main entity      │
 │ record or other complaints.                                  │
 └──────────────────────────────────────────────────────────────┘
+```
 ## 4.6 Selective Updates
 
 ### When to Use
