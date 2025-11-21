@@ -2,27 +2,14 @@ Entity System Wiki - Comprehensive Guide
 
 Table of Contents
 
-Overview & Introduction
-High-Level Architecture Overview
-Core Concepts
-User Guide
-Developer Guide
-Implementation Guide for New Modules
-QA Testing Guide
-Appendix
+1. Overview & Introduction
+2. High-Level Architecture Overview
+3. Core Concepts
+4. User Guide
+5. Developer Guide
+6. Implementation Guide for New Modules
+7. Appendix
 
-<details>
-<summary><strong>1. Overview & Introduction</strong></summary>
-<br>
-
-### 1.1 Purpose
-The Entity System is the backbone of TrackCrime's data management...
-
-### 1.2 Key Features
-* **Snapshot Versioning:** Automatically creates historical snapshots...
-* **Usage Detection:** Tracks where entities are used...
-
-</details>
 
 ## 1. Overview & Introduction
 
