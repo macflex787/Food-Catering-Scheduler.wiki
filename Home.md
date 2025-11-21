@@ -45,4 +45,61 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 | **Selective Update** | User choosing specific complaints to receive entity updates |
 | **Involvement Flags** | Attributes like `isVictim`, `isSuspect`, `isComplainant`, `isArrestee` that define an entity's role in a complaint |
 
-2. High-Level Architecture Overview
+## 2. High-Level Architecture Overview
+
+### 2.1 System Architecture
+
+```mermaid
+graph TD
+    %% Nodes Styling
+    classDef angular fill:#dd0031,stroke:#333,stroke-width:2px,color:white;
+    classDef net fill:#512bd4,stroke:#333,stroke-width:2px,color:white;
+    classDef db fill:#4db33d,stroke:#333,stroke-width:2px,color:white;
+    classDef component fill:#fff,stroke:#333,stroke-width:1px;
+
+    subgraph FE [Frontend (Angular)]
+        direction TB
+        Search[Entity Search Component]:::component
+        Details[Entity Details Component]:::component
+        History[Entity History Component]:::component
+        
+        Context[Entity Context Service<br/>State Management]:::component
+        APIService[Entity Data Service<br/>API Calls]:::component
+        Handler[Entity Instance Handler Service<br/>Save orchestration, snapshot logic]:::component
+        Detectors[Module-Specific Usage Detectors<br/>ComplaintEntityUsage, WarrantUsage, etc.]:::component
+
+        Search & Details & History --> Context
+        Context --> APIService
+        APIService --> Handler
+        Handler --> Detectors
+    end
+
+    subgraph BE [Backend (ASP.NET Core)]
+        direction TB
+        EC[Entity Controller]:::component
+        CC[Complaint Controller]:::component
+        Factory[Entity Factory Business Logic<br/>Snapshot creation, Branching, Threshold logic]:::component
+        DAL[Data Access Layer Facades<br/>EntityCollection, ComplaintCollection]:::component
+
+        EC & CC --> Factory
+        Factory --> DAL
+    end
+
+    subgraph DB [MongoDB Database]
+        direction TB
+        EntCol[("Entity Collection<br/>Snapshots, Branches, History")]:::db
+        CompCol[("Complaint Collection<br/>InvolvedEntities, Incidents, Officers")]:::db
+        
+        EntCol -.-> CompCol
+    end
+
+    %% Cross-System Connections
+    Detectors -- "HTTP Requests" --> EC
+    Detectors -- "HTTP Requests" --> CC
+    DAL --> EntCol
+    DAL --> CompCol
+
+    %% Styling Subgraphs
+    style FE fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style BE fill:#f0f0f0,stroke:#333,stroke-width:2px
+    style DB fill:#e6ffe6,stroke:#333,stroke-width:2px
