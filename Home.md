@@ -375,7 +375,7 @@ Branching allows complaint-specific edits to expired entities without affecting 
 ```
 #### **When Branches Are Created**
 
-Automatically when:
+This occurs automatically when all of the following conditions are met:
 1. User edits an **expired entity** (expired = true)
 2. From a **complaint context** (editing from Involved Entities, Victims, Suspects)
 3. System detects complaint ID in routing info
