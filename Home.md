@@ -372,3 +372,43 @@ Branching allows complaint-specific edits to expired entities without affecting 
   branchComplaintNumber: "25-000456",   // For display in history
   // ... entity data
 }
+```
+#### **When Branches Are Created**
+
+Automatically when:
+1. User edits an **expired entity** (expired = true)
+2. From a **complaint context** (editing from Involved Entities, Victims, Suspects)
+3. System detects complaint ID in routing info
+
+**Code Location**: `EntityFactory.CreateBranchedSnapshotForComplaint()`
+
+#### **Branch Workflow**
+```
+User clicks "Edit Entity" on expired entity in complaint
+    ↓
+System detects:
+  - Entity is expired (expired = true)
+  - Editing from complaint (complaintId present in route)
+    ↓
+Backend creates branch:
+  1. Duplicate entity with edits
+  2. Set isBranch = true, expired = true
+  3. Store complaint context (complaintId, complaintNumber)
+  4. Update only that complaint's references
+    ↓
+Result:
+  - Complaint uses new branch
+  - Other complaints unchanged
+  - Branch appears in entity history timeline
+```
+
+#### **Visual Representation in History**
+```
+Main Timeline:
+  [Current] ● Person: John Doe (unexpired)
+            |
+  [Old]     ● Person: John D. (expired, 2 weeks ago)
+            |
+            ├─ 🌿 Branch: Complaint 25-000123 (Currently Used)
+            |
+            └─ 🌿 Branch: Complaint 25-000098 (Superseded)
