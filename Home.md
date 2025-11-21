@@ -341,3 +341,14 @@ graph TD
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
+#### Why This Matters
+* **Within Threshold:** Quick corrections (like fixing typos) don't clutter the history with unnecessary versions.
+* **Past Threshold:** Creates a solid audit trail and prevents overwriting historical data that other reports might currently reference.
+
+#### Example Scenarios
+
+| Scenario | Action | Result |
+| :--- | :--- | :--- |
+| **Officer creates Person entity at 10:00 AM,<br>fixes typo at 10:03 AM** | In-place update | Same snapshot, no new ID is created. |
+| **Officer edits Person entity 5 days later** | New snapshot | Old snapshot expires; a new snapshot is created with a new ID. |
+| **User edits expired entity from complaint** | Branch created | A complaint-specific copy is created; it does not affect other records. |
