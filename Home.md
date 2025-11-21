@@ -170,13 +170,13 @@ graph TD
     classDef decision fill:#000,stroke:#fff,stroke-width:1px,color:white,shape:rhombus;
     classDef start fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
 
-    %% PHASE 1: FRONTEND LOGIC & ORCHESTRATION
+    %% PHASE 1: FRONTEND LOGIC
     subgraph Logic [1. Frontend Logic & Orchestration]
         direction TB
         Start((User)):::start
         Save[Click Save Button]:::component
         
-        Handler["Instance Handler Checks:<br/>• Expired? (Branch)<br/>• Threshold? (Update In-Place)<br/>• Past Threshold? (New Snapshot)"]:::component
+        Handler["Instance Handler Checks:<br/>• Expired? - Branch<br/>• Threshold? - Update In-Place<br/>• Past Threshold? - New Snapshot"]:::component
         
         Usage["Usage Detection:<br/>Find complaints using entity"]:::component
         
@@ -191,8 +191,8 @@ graph TD
     %% PHASE 2: BACKEND EXECUTION
     subgraph Backend [2. Backend Updates]
         direction TB
-        BE_Snap["1. Create/Update Snapshot"]:::component
-        BE_Ref["2. Update Complaint References<br/>(Involved, Incidents, Officers)"]:::component
+        BE_Snap["1. Create or Update Snapshot"]:::component
+        BE_Ref["2. Update Complaint References<br/>Includes: Involved, Incidents, Officers"]:::component
         BE_Ret["3. Return Updated Entity"]:::component
 
         BE_Snap --> BE_Ref
@@ -207,7 +207,7 @@ graph TD
         FE_Reload --> FE_UI
     end
 
-    %% CONNECTIONS BETWEEN SUBGRAPHS
+    %% CONNECTIONS
     UserDec -- "Update All / Specific" --> BE_Snap
     UserDec -- "No Usage Detected" --> BE_Snap
     BE_Ret --> FE_Reload
