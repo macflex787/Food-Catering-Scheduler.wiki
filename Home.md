@@ -1395,7 +1395,6 @@ If your module has custom entity references, update the model:
 constructor(
   @Optional() private complaintUsageService: ComplaintEntityUsageService,
   @Optional() private warrantUsageService: WarrantUsageService,
-  // List new detectors here
 ) {
   this.usageDetectors = [
     this.complaintUsageService,
