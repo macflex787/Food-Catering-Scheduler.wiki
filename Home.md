@@ -11,6 +11,18 @@ Implementation Guide for New Modules
 QA Testing Guide
 Appendix
 
+<details>
+<summary><strong>1. Overview & Introduction</strong></summary>
+<br>
+
+### 1.1 Purpose
+The Entity System is the backbone of TrackCrime's data management...
+
+### 1.2 Key Features
+* **Snapshot Versioning:** Automatically creates historical snapshots...
+* **Usage Detection:** Tracks where entities are used...
+
+</details>
 
 ## 1. Overview & Introduction
 
