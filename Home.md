@@ -540,7 +540,7 @@ When entity usage is detected, a dialog appears:
 For finding entities with potential typos or variations:
 
 1. Check the **"Use Fuzzy Matching"** checkbox
-2. Enter search term (e.g., "Jon Doe" will find "John Doe")
+2. Enter search term (e.g., "Xohn Doe" will find "John Doe")
 3. Click **Search**
 
 **Note**: Fuzzy search uses MongoDB Atlas Search and may return more results but with lower precision.
@@ -550,13 +550,13 @@ For finding entities with potential typos or variations:
 1. Click **"+"** button on Entity Search page
 2. Select **Entity Type** from dropdown
 3. Fill in required fields
-4. Click **Save & Select** (if adding to complaint) or **Save**
+4. Click **Save** or **Save & Select** (if adding to complaint)
 
 ### **4.3 Editing Entities**
 
 #### **From Entity Search**
 1. Locate entity in search results
-2. Click **Edit** icon (pencil)
+2. Click **Edit Entity** icon
 3. Make changes
 4. Click **Save**
 
@@ -571,7 +571,7 @@ For finding entities with potential typos or variations:
 #### **Viewing History**
 
 1. Find entity in Entity Search
-2. Click **History** icon (clock)
+2. Click **View History** icon
 3. View timeline of all snapshots
 
 #### **History Timeline Elements**
@@ -588,7 +588,7 @@ For finding entities with potential typos or variations:
   - "Superseded" = Complaint moved to newer branch
 
 **Audit Information:**
-- Hover over **info icon** (ℹ️) to see:
+- Hover over **info icon** [i] to see:
   - Created by / Updated by
   - Created date / Updated date
 
