@@ -352,3 +352,44 @@ graph TD
 | **Officer creates Person entity at 10:00 AM,<br>fixes typo at 10:03 AM** | In-place update | Same snapshot, no new ID is created. |
 | **Officer edits Person entity 5 days later** | New snapshot | Old snapshot expires; a new snapshot is created with a new ID. |
 | **User edits expired entity from complaint** | Branch created | A complaint-specific copy is created; it does not affect other records. |
+### 3.3 Entity Branching System
+
+#### What Is Branching?
+Branching allows complaint-specific edits to expired entities without affecting other complaints or the main entity timeline. This is critical when:
+
+* **Multiple complaints** reference different versions of the same entity.
+* An officer needs to update entity info for **one specific complaint**.
+* **Historical accuracy** must be preserved for other records.
+
+#### Visualizing a Branch
+*A branch creates a parallel, isolated copy of an entity solely for one context.*
+
+```mermaid
+graph TD
+    %% STYLING DEFINITIONS
+    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
+    classDef current fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:rect;
+    classDef branch fill:#000,stroke:#fff,stroke-width:1px,color:white,stroke-dasharray: 5 5;
+
+    subgraph Timeline [Main Entity Timeline]
+        direction TB
+        V1[Snapshot V1<br/>(Expired)]:::component
+        V2[Snapshot V2<br/>(Current)]:::current
+        
+        V1 --> V2
+    end
+
+    subgraph Context [Complaint Context]
+        direction TB
+        Branch[Branch V1-B<br/>(Isolated Copy)]:::branch
+    end
+
+    %% LINKING
+    V1 -.->|Edit in Complaint| Branch
+
+    %% STYLING (Tan/Brown Background)
+    style Timeline fill:#C19A6B,stroke:#333,stroke-width:2px;
+    style Context fill:#D2B48C,stroke:#333,stroke-width:2px;
+
+    %% FORCE BLACK ARROWS
+    linkStyle default stroke:#000,stroke-width:2px,fill:none;
