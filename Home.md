@@ -281,3 +281,25 @@ Each entity snapshot contains:
   coreInfoHash: "hash-of-core-fields",
   // Entity-specific data (firstName, lastName, etc.)
 }
+
+#### Key Rules
+* **One Current Snapshot Per Entity:** Only one snapshot can have `expired: false` per `groupingId`.
+* **Immutable After Threshold:** Once past the threshold, old snapshots become read-only (expired).
+* **Grouping ID Consistency:** All snapshots of the same entity share a `groupingId`.
+
+---
+
+### 3.2 Snapshot Threshold Logic
+
+#### The Threshold Concept
+The system uses a time-based threshold to determine whether to:
+* **Update in-place:** Edit the existing snapshot.
+* **Create new snapshot:** Preserve the old record and create a new one.
+
+#### Current Configuration
+| Environment | Duration |
+| :--- | :--- |
+| **Testing** | 5 minutes (0.083 hours) |
+| **Production** | 7 days |
+
+**Code Location:** `EntitySnapshotExtensions.cs`
