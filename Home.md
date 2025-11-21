@@ -414,6 +414,11 @@ Main Timeline:
             └─ 🌿 Branch: Complaint 25-000098 (Superseded)
 ```
 ```mermaid
+%%{init: { "themeCSS": "
+    .node rect {
+        width: 250px !important;
+    }
+"}}%%
 graph TD
     %% STYLING DEFINITIONS
     classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
@@ -430,43 +435,14 @@ graph TD
         
         Result["Result:<br/>• Complaint uses new branch<br/>• Other complaints unchanged<br/>• Branch appears in history"]:::component
 
-        User --> Click;
-        Click --> Check;
-        Check --> Action;
-        Action --> Result;
+        User --> Click
+        Click --> Check
+        Check --> Action
+        Action --> Result
     end
 
     %% STYLING
     style Workflow fill:#D2B48C,stroke:#333,stroke-width:2px;
-
-    %% FORCE BLACK ARROWS
-    linkStyle default stroke:#000,stroke-width:2px,fill:none;
-```
-```mermaid
-graph TD
-    %% STYLING DEFINITIONS
-    classDef main fill:#000,stroke:#fff,stroke-width:2px,color:white;
-    classDef old fill:#333,stroke:#fff,stroke-width:1px,color:white;
-    classDef branch fill:#000,stroke:#fff,stroke-width:1px,color:white,stroke-dasharray: 5 5;
-
-    subgraph History ["Entity History Tree"]
-        direction TB
-
-        %% Nodes
-        Current["Current: John Doe<br/>(Unexpired)"]:::main
-        Old["Old: John D.<br/>(Expired 2 weeks ago)"]:::old
-        
-        Branch1["Branch: Complaint 25-000123<br/>(Currently Used)"]:::branch
-        Branch2["Branch: Complaint 25-000098<br/>(Superseded)"]:::branch
-
-        %% Connections
-        Current --> Old
-        Old -.-> Branch1
-        Old -.-> Branch2
-    end
-
-    %% STYLING
-    style History fill:#C19A6B,stroke:#333,stroke-width:2px;
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
