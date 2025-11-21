@@ -421,50 +421,24 @@ graph TD
 
     subgraph Workflow [Branch Creation Workflow]
         direction TB
-
         User((Start)):::start
+        Click[User clicks Edit on Expired Entity]:::component
+        
+        Check["System Detects:<br/>1. Entity is Expired<br/>2. Complaint Context Present"]:::component
+        
+        Action["Backend Creates Branch:<br/>1. Duplicate entity with edits<br/>2. Set isBranch=true, expired=true<br/>3. Store complaint context<br/>4. Update ONLY that complaint ref"]:::component
+        
+        Result["Result:<br/>• Complaint uses new branch<br/>• Other complaints unchanged<br/>• Branch appears in history"]:::component
 
-        Click[
-            <div style="width:240px">
-            User clicks Edit on Expired Entity
-            </div>
-        ]:::component
-        
-        Check[
-            <div style="width:240px">
-            System Detects:<br/>
-            1. Entity is Expired<br/>
-            2. Complaint Context Present
-            </div>
-        ]:::component
-        
-        Action[
-            <div style="width:260px">
-            Backend Creates Branch:<br/>
-            1. Duplicate entity with edits<br/>
-            2. Set isBranch=true, expired=true<br/>
-            3. Store complaint context<br/>
-            4. Update ONLY that complaint ref
-            </div>
-        ]:::component
-        
-        Result[
-            <div style="width:260px">
-            Result:<br/>
-            • Complaint uses new branch<br/>
-            • Other complaints unchanged<br/>
-            • Branch appears in history
-            </div>
-        ]:::component
-
-        User --> Click
-        Click --> Check
-        Check --> Action
-        Action --> Result
+        User --> Click;
+        Click --> Check;
+        Check --> Action;
+        Action --> Result;
     end
 
+    %% STYLING
     style Workflow fill:#D2B48C,stroke:#333,stroke-width:2px;
 
+    %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
-
 ```
