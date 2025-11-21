@@ -51,60 +51,55 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 
 ```mermaid
 graph TD
-    %% ---------------------------------------------------------
-    %% STYLING DEFINITIONS (High Contrast)
-    %% ---------------------------------------------------------
-    classDef angular fill:#dd0031,stroke:#fff,stroke-width:2px,color:white;
-    classDef net fill:#512bd4,stroke:#fff,stroke-width:2px,color:white;
-    classDef db fill:#4db33d,stroke:#fff,stroke-width:2px,color:white;
-    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
+    %% Nodes Styling
+    classDef angular fill:#dd0031,stroke:#333,stroke-width:2px,color:white;
+    classDef net fill:#512bd4,stroke:#333,stroke-width:2px,color:white;
+    classDef db fill:#4db33d,stroke:#333,stroke-width:2px,color:white;
+    classDef component fill:#fff,stroke:#333,stroke-width:1px;
 
-    %% ---------------------------------------------------------
-    %% FRONTEND SECTION
-    %% ---------------------------------------------------------
     subgraph FE [Frontend - Angular]
+        direction TB
         Search[Entity Search Component]:::component
         Details[Entity Details Component]:::component
         History[Entity History Component]:::component
         
         Context["Entity Context Service<br/>State Management"]:::component
         APIService["Entity Data Service<br/>API Calls"]:::component
-        Handler["Entity Instance Handler Service<br/>Save orchestration"]:::component
-        Detectors["Module-Specific Usage Detectors"]:::component
+        Handler["Entity Instance Handler Service<br/>Save orchestration, snapshot logic"]:::component
+        Detectors["Module-Specific Usage Detectors<br/>ComplaintEntityUsage, WarrantUsage"]:::component
 
-        %% Internal FE Connections
         Search & Details & History --> Context
         Context --> APIService
         APIService --> Handler
         Handler --> Detectors
     end
 
-    %% ---------------------------------------------------------
-    %% BACKEND SECTION
-    %% ---------------------------------------------------------
     subgraph BE [Backend - ASP.NET Core]
+        direction TB
         EC[Entity Controller]:::component
         CC[Complaint Controller]:::component
-        Factory["Entity Factory Business Logic<br/>Snapshot creation"]:::component
-        DAL["Data Access Layer Facades"]:::component
+        Factory["Entity Factory Business Logic<br/>Snapshot creation, Branching"]:::component
+        DAL["Data Access Layer Facades<br/>EntityCollection, ComplaintCollection"]:::component
 
-        %% Internal BE Connections
         EC & CC --> Factory
         Factory --> DAL
     end
 
-    %% ---------------------------------------------------------
-    %% DATABASE SECTION
-    %% ---------------------------------------------------------
     subgraph DB [MongoDB Database]
-        EntCol[("Entity Collection")]:::db
-        CompCol[("Complaint Collection")]:::db
+        direction TB
+        EntCol[("Entity Collection<br/>Snapshots, Branches")]:::db
+        CompCol[("Complaint Collection<br/>InvolvedEntities, Incidents")]:::db
         
-        %% Internal DB Connections
         EntCol -.-> CompCol
     end
 
-    %% ---------------------------------------------------------
-    %% GLOBAL CONNECTIONS (The "Glue" that forces Top-Down)
-    %% ---------------------------------------------------------
-    Detectors -- "HTTP Requests"
+    %% Cross-System Connections
+    Detectors -- "HTTP Requests" --> EC
+    Detectors -- "HTTP Requests" --> CC
+    DAL --> EntCol
+    DAL --> CompCol
+
+    %% Styling Subgraphs
+    style FE fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style BE fill:#f0f0f0,stroke:#333,stroke-width:2px
+    style DB fill:#e6ffe6,stroke:#333,stroke-width:2px
