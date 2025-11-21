@@ -266,36 +266,4 @@ Entities in TrackCrime use a snapshot-based versioning system. Instead of direct
 * **Historical accuracy:** Past records reference the entity data as it existed at that time.
 * **Data integrity:** Prevents unintended changes to historical records.
 
-#### Visualizing Grouping ID vs. Snapshots
-*All snapshots share one `GroupingID` but have unique `IDs` over time.*
 
-```mermaid
-graph LR
-    %% STYLING DEFINITIONS
-    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
-    classDef group fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
-
-    subgraph Timeline [Entity Timeline]
-        direction LR
-        GID((Grouping<br/>ID)):::group
-        
-        V1[Snapshot V1<br/>(Expired)]:::component
-        V2[Snapshot V2<br/>(Expired)]:::component
-        V3[Snapshot V3<br/>(Current)]:::component
-
-        %% Timeline flow
-        V1 --> V2
-        V2 --> V3
-        
-        %% Linking to Grouping ID
-        V1 -.-> GID
-        V2 -.-> GID
-        V3 -.-> GID
-    end
-
-    %% STYLING
-    style Timeline fill:#D2B48C,stroke:#333,stroke-width:2px;
-
-    %% FORCE BLACK ARROWS
-    linkStyle default stroke:#000,stroke-width:2px,fill:none;
-```
