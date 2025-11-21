@@ -22,11 +22,11 @@ graph TD
         Cond3["If Past Threshold -><br/>Create New Snapshot"]:::component
         
         %% Usage Detection (UPDATED WRAPPING)
-        Usage["Usage Detection:<br/>Find all complaints using entity"]:::component
+        Usage["Usage Detection:<br/>Find all complaints using<br/> this entity"]:::component
         
         %% User Decision
         Decide{User Decision}:::decision
-        Opt1["Update All -> All complaints get new Snapshot ID"]:::component
+        Opt1["Update All -> All complaints<br/> get new Snapshot ID"]:::component
         
         %% (UPDATED WRAPPING)
         Opt2["Select Specific -><br/>Only chosen complaints updated"]:::component
