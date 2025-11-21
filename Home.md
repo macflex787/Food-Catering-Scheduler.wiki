@@ -401,46 +401,12 @@ Result:
   - Other complaints unchanged
   - Branch appears in entity history timeline
 ```
+### 3.4 Usage Detection & Reference Management
 
-#### **Visual Representation in History**
-```
-Main Timeline:
-  [Current] ● Person: John Doe (unexpired)
-            |
-  [Old]     ● Person: John D. (expired, 2 weeks ago)
-            |
-            ├─ 🌿 Branch: Complaint 25-000123 (Currently Used)
-            |
-            └─ 🌿 Branch: Complaint 25-000098 (Superseded)
-```
-```mermaid
-graph TD
-    %% STYLING DEFINITIONS
-    classDef component fill:#000,stroke:#fff,stroke-width:1px,color:white;
-    classDef start fill:#000,stroke:#fff,stroke-width:2px,color:white,shape:circle;
+#### What Is Usage Detection?
+Usage detection identifies where an entity is referenced across the entire application *before* allowing updates. This prevents breaking relationships and gives users control over how changes propagate.
 
-    subgraph Workflow [Branch Creation Workflow]
-        direction TB
-        User((Start)):::start
-        
-        %% Added non-breaking spaces (&nbsp;) to force width
-        Click["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User clicks Edit on Expired Entity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]:::component
-        
-        Check["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System Detects:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>1. Entity is Expired<br/>2. Complaint Context Present"]:::component
-        
-        Action["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Backend Creates Branch:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>1. Duplicate entity with edits<br/>2. Set isBranch=true, expired=true<br/>3. Store complaint context<br/>4. Update ONLY that complaint ref"]:::component
-        
-        Result["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Result:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>• Complaint uses new branch<br/>• Other complaints unchanged<br/>• Branch appears in history"]:::component
+#### Architecture
+The system uses a universal interface-based architecture to decouple the core entity system from specific modules (like Complaints or Warrants).
 
-        User --> Click;
-        Click --> Check;
-        Check --> Action;
-        Action --> Result;
-    end
-
-    %% STYLING
-    style Workflow fill:#D2B48C,stroke:#333,stroke-width:2px;
-
-    %% FORCE BLACK ARROWS
-    linkStyle default stroke:#000,stroke-width:2px,fill:none;
-```
+* **Interface:** `IEntityUsageDetector`
