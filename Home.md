@@ -867,9 +867,9 @@ public class BranchSnapshotRequest
 
 ---
 
-### **5.2 Key Workflows & Sequence Diagrams**
+## **5.2 Key Workflows & Sequence Diagrams**
 
-#### **Workflow 1: Entity Save (In-Place Update)**
+### **Workflow 1: Entity Save (In-Place Update)**
 ```
 User edits entity within threshold (e.g., 2 minutes after creation)
     │
@@ -923,7 +923,7 @@ User edits entity within threshold (e.g., 2 minutes after creation)
 
 ---
 
-#### **Workflow 2: Entity Save (Snapshot Creation - No Usage)**
+### **Workflow 2: Entity Save (Snapshot Creation - No Usage)**
 ```
 User edits entity past threshold (e.g., 1 week after creation)
 Entity has NO usage in any complaints
@@ -972,7 +972,7 @@ Entity has NO usage in any complaints
 
 ---
 
-#### **Workflow 3: Entity Save (Snapshot + Usage Detection + Selective Update)**
+### **Workflow 3: Entity Save (Snapshot + Usage Detection + Selective Update)**
 ```
 User edits entity past threshold
 Entity IS used in 3 complaints
@@ -1102,7 +1102,7 @@ User selects to update only 2 complaints
 
 ---
 
-#### **Workflow 4: Entity Branching (Expired Entity from Complaint)**
+### **Workflow 4: Entity Branching (Expired Entity from Complaint)**
 ```
 User edits EXPIRED entity from complaint context
 System creates complaint-specific branch
@@ -1221,7 +1221,7 @@ System creates complaint-specific branch
 
 ---
 
-#### **Workflow 5: Cross-Complaint Reference Sync (In-Place Update)**
+### **Workflow 5: Cross-Complaint Reference Sync (In-Place Update)**
 ```
 User edits entity within threshold
 Entity is used in 3 complaints on DIFFERENT old snapshot IDs
