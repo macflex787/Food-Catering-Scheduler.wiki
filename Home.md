@@ -50,7 +50,7 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 
 ```mermaid
 graph TD
-    %% Nodes Styling - High Contrast (Black Backgrounds / White Text)
+    
     classDef angular fill:#dd0031,stroke:#fff,stroke-width:2px,color:white;
     classDef net fill:#512bd4,stroke:#fff,stroke-width:2px,color:white;
     classDef db fill:#4db33d,stroke:#fff,stroke-width:2px,color:white;
