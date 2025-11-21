@@ -1329,7 +1329,7 @@ To add entity usage detection to a new module, you must implement:
 **File:**  
 `src/app/[module]/services/[module]-entity-usage.service.ts`
 
-### Step 2: Register Service in Instance Handler
+### Step 2: Register Service in Entity Instance Handler
 **File:** 
 `src/app/entity/services/instance-handler.service.ts`
 
