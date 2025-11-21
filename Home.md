@@ -11,24 +11,24 @@ Table of Contents
 7. Appendix
 
 
-## 1. Overview & Introduction
+# 1. Overview & Introduction
 
-### 1.1 Purpose
+## 1.1 Purpose
 The Entity System is the backbone of TrackCrime's data management, providing a unified way to manage people, businesses, staff, and other entities across all modules (Complaints, Warrants, Use of Force, etc.). This system ensures data integrity, maintains historical records, and provides intelligent relationship tracking across the application.
 
-### 1.2 Key Features
+## 1.2 Key Features
 * **Snapshot Versioning:** Automatically creates historical snapshots of entities when edits occur past a threshold
 * **Usage Detection:** Tracks where entities are used across different modules
 * **Selective Updates:** Allows users to choose which complaints receive entity updates
 * **Entity Branching:** Enables complaint-specific edits to expired entities without affecting other records
 * **Reference Management:** Automatically updates entity references across the system to maintain data integrity
 
-### 1.3 Target Audience
+## 1.3 Target Audience
 * **Developers:** Engineers joining the team who need to understand the entity architecture or implement usage detection in new modules
 * **QA/Testing:** Team members responsible for validating entity behavior across different scenarios
 
 1.4 Key Terminology
-### 1.4 Key Terminology
+## 1.4 Key Terminology
 
 | Term | Definition |
 | :--- | :--- |
@@ -44,9 +44,9 @@ The Entity System is the backbone of TrackCrime's data management, providing a u
 | **Selective Update** | User choosing specific complaints to receive entity updates |
 | **Involvement Flags** | Attributes like `isVictim`, `isSuspect`, `isComplainant`, `isArrestee` that define an entity's role in a complaint |
 
-## 2. High-Level Architecture Overview
+# 2. High-Level Architecture Overview
 
-### 2.1 System Architecture
+## 2.1 System Architecture
 
 ```mermaid
 graph TD
@@ -107,7 +107,7 @@ graph TD
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
 
-### 2.2 Component Relationships
+## 2.2 Component Relationships
 
 ```mermaid
 graph TD
@@ -158,7 +158,7 @@ graph TD
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
 
-### 2.3 Data Flow Overview
+## 2.3 Data Flow Overview
 
 Entity Save Flow
 
@@ -254,9 +254,9 @@ graph TD
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
 ```
-## 3. Core Concepts
+# 3. Core Concepts
 
-### 3.1 Entity Snapshots & Versioning
+## 3.1 Entity Snapshots & Versioning
 
 What Are Snapshots?
 Entities in TrackCrime use a snapshot-based versioning system. Instead of directly overwriting entity data, the system creates new "snapshots" (copies) at specific points in time. This provides:
@@ -289,7 +289,7 @@ Key Rules
 
 ---
 
-### 3.2 Snapshot Threshold Logic
+## 3.2 Snapshot Threshold Logic
 
 The Threshold Concept
 The system uses a time-based threshold to determine whether to:
@@ -351,7 +351,7 @@ Example Scenarios
 | **Officer creates Person entity at 10:00 AM,<br>fixes typo at 10:03 AM** | In-place update | Same snapshot, no new ID is created. |
 | **Officer edits Person entity 5 days later** | New snapshot | Old snapshot expires; a new snapshot is created with a new ID. |
 | **User edits expired entity from complaint** | Branch created | A complaint-specific copy is created; it does not affect other records. |
-### 3.3 Entity Branching System
+## 3.3 Entity Branching System
 
 What Is Branching?
 Branching allows complaint-specific edits to expired entities without affecting other complaints or the main entity timeline. This is critical when:
@@ -400,7 +400,7 @@ Result:
   - Other complaints unchanged
   - Branch appears in entity history timeline
 ```
-### 3.4 Usage Detection & Reference Management
+## 3.4 Usage Detection & Reference Management
 
 What Is Usage Detection?
 Usage detection identifies where an entity is referenced across the entire application *before* allowing updates. This prevents breaking relationships and gives users control over how changes propagate.
@@ -470,7 +470,7 @@ Update Process:
 3. All complaints automatically see new data
 ```
 
-### **3.5 Selective Updates**
+## **3.5 Selective Updates**
 
 **What Are Selective Updates?**
 
@@ -522,9 +522,9 @@ When entity usage is detected, a dialog appears:
 ```
 **Key Rule**: Selective updates **always create snapshots** regardless of threshold, ensuring non-selected complaints remain on the old version.
 
-## **4. User Guide**
+# **4. User Guide**
 
-### **4.1 Searching for Entities**
+## **4.1 Searching for Entities**
 
 **Basic Search**
 
@@ -544,14 +544,14 @@ For finding entities with potential typos or variations:
 
 **Note**: Fuzzy search uses MongoDB Atlas Search and may return more results but with lower precision.
 
-### **4.2 Creating New Entities**
+## **4.2 Creating New Entities**
 
 1. Click **"+"** button on Entity Search page
 2. Select **Entity Type** from dropdown
 3. Fill in required fields
 4. Click **Save** or **Save & Select** (if adding to complaint)
 
-### **4.3 Editing Entities**
+## **4.3 Editing Entities**
 
 **From Entity Search**
 1. Locate entity in search results
@@ -565,7 +565,7 @@ For finding entities with potential typos or variations:
 3. Make changes
 4. System detects if entity is expired and handles appropriately
 
-### **4.4 Understanding Entity History**
+## **4.4 Understanding Entity History**
 
 **Viewing History**
 
@@ -591,7 +591,7 @@ For finding entities with potential typos or variations:
   - Created by / Updated by
   - Created date / Updated date
 
-### **4.5 Working with Expired Entities**
+## **4.5 Working with Expired Entities**
 
 **Scenario: Editing Expired Entity from Complaint**
 
@@ -616,7 +616,7 @@ You'll see a banner at the top of the entity edit page:
 │ record or other complaints.                                  │
 └──────────────────────────────────────────────────────────────┘
 ```
-### 4.6 Selective Updates
+## 4.6 Selective Updates
 
 When to Use
 Use selective updates when you want to:
