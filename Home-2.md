@@ -8,22 +8,11 @@ graph TD
     subgraph FE [Frontend Flow]
         direction TB
         User((User)):::actor
-
-        UI["Entity Search /
-Details Component"]:::component
-
-        Context["Entity Context Service
-(State Management)"]:::component
-
-        Data["Entity Data Service
-(API Calls)"]:::component
-
-        Handler["Entity Instance Handler
-(Orchestrates Save / Update)"]:::component
-
-        Detectors["Usage Detectors
-(Checks Usage)"]:::component
-
+        UI["Entity Search /\nDetails Component"]:::component
+        Context["Entity Context Service<br/>(State Management)"]:::component
+        Data["Entity Data Service<br/>(API Calls)"]:::component
+        Handler["Entity Instance Handler<br/>(Orchestrates Save/Update)"]:::component
+        Detectors["Usage Detectors<br/>(Checks Usage)"]:::component
         APIReq[Backend API Request]:::component
 
         User --> UI
@@ -37,18 +26,10 @@ Details Component"]:::component
     %% BACKEND FLOW
     subgraph BE [Backend Flow]
         direction TB
-
-        Controller["Controller
-Receives Request"]:::component
-
-        Factory["Entity Factory
-(Business Logic)"]:::component
-
-        Facades["Facades
-(MongoDB Operations)"]:::component
-
-        Response["Return
-Updated Entity"]:::component
+        Controller[Controller Receives Request]:::component
+        Factory["EntityFactory<br/>(Business Logic)"]:::component
+        Facades["Facades<br/>(MongoDB Operations)"]:::component
+        Response[Return Updated Entity]:::component
 
         Controller --> Factory
         Factory --> Facades
@@ -64,4 +45,5 @@ Updated Entity"]:::component
 
     %% FORCE BLACK ARROWS
     linkStyle default stroke:#000,stroke-width:2px,fill:none;
+
 ```
