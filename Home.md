@@ -62,10 +62,19 @@ graph TD
         Details[Entity Details Component]:::component
         History[Entity History Component]:::component
         
-        Context["Entity Context Service<br/>State Management"]:::component
-        APIService["Entity Data Service<br/>API Calls"]:::component
-        Handler["Entity Instance Handler Service<br/>Save orchestration, snapshot logic"]:::component
-        Detectors["Module-Specific Usage Detectors<br/>ComplaintEntityUsage, WarrantUsage"]:::component
+        Context["Entity Context Service
+State Management"]:::component
+
+        APIService["Entity Data Service
+API Calls"]:::component
+
+        Handler["Entity Instance Handler Service
+Save orchestration
+Snapshot logic"]:::component
+
+        Detectors["Module-Specific Usage Detectors
+ComplaintEntityUsage
+WarrantUsage"]:::component
 
         Search & Details & History --> Context
         Context --> APIService
@@ -77,8 +86,14 @@ graph TD
         direction TB
         EC[Entity Controller]:::component
         CC[Complaint Controller]:::component
-        Factory["Entity Factory Business Logic<br/>Snapshot creation, Branching"]:::component
-        DAL["Data Access Layer Facades<br/>EntityCollection, ComplaintCollection"]:::component
+
+        Factory["Entity Factory Business Logic
+Snapshot creation
+Branching"]:::component
+
+        DAL["Data Access Layer Facades
+EntityCollection
+ComplaintCollection"]:::component
 
         EC & CC --> Factory
         Factory --> DAL
@@ -86,8 +101,14 @@ graph TD
 
     subgraph DB [MongoDB Database]
         direction TB
-        EntCol[("Entity Collection<br/>Snapshots, Branches")]:::db
-        CompCol[("Complaint Collection<br/>InvolvedEntities, Incidents")]:::db
+
+        EntCol[("Entity Collection
+Snapshots
+Branches")]:::db
+
+        CompCol[("Complaint Collection
+InvolvedEntities
+Incidents")]:::db
         
         EntCol -.-> CompCol
     end
