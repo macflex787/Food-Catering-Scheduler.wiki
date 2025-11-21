@@ -201,7 +201,9 @@ graph TD
         Check --> Cond2;
         Check --> Cond3;
         
-        Cond1 & Cond2 & Cond3 --> Usage;
+        %% ONLY Cond2 and Cond3 go to Usage Detection now
+        Cond2 & Cond3 --> Usage;
+        
         Usage --> Decide;
         Decide --> Opt1;
         Decide --> Opt2;
@@ -213,7 +215,7 @@ graph TD
     subgraph P2 [Phase 2: Backend Updates]
         direction TB
         Step1["1. Create/Update Entity Snapshot"]:::component
-        Step2["2. Update Complaint References<br/>(Involved Entities, Incidents, Officers)"]:::component
+        Step2["2. Update Complaint References<br/>(Involved, Incidents, Officers)"]:::component
         Step3["3. Return Updated Entity"]:::component
 
         Step1 --> Step2;
@@ -236,6 +238,9 @@ graph TD
     %% ---------------------------------------------------------
     %% GLOBAL CONNECTIONS
     %% ---------------------------------------------------------
+    %% Cond1 (Branching) skips usage and goes straight to Backend
+    Cond1 --> Step1;
+
     Opt1 --> Step1;
     Opt2 --> Step1;
     Step3 --> Sync1;
