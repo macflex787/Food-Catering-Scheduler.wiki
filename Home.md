@@ -739,3 +739,62 @@ Use selective updates when you want to:
   - `GET /api/complaint/findByEntityGroupingId/{groupingId}`: Usage detection
   - `POST /api/complaint/updateEntityReferencesAfterSnapshot`: Update references
   - `POST /api/complaint/updateEntityReferencesWithGrouping`: Handle grouping updates
+
+---
+
+### Data Models
+
+#### Frontend
+
+##### Entity Base Model
+```typescript
+// Entity base model (@tei/le-data-models)
+export class Entity {
+  id: string;
+  groupingId: string;
+  type: string;
+  expired: boolean;
+  isBranch: boolean;
+  branchedFromSnapshotId: string;
+  coreInfoHash: string;
+  dataHash: string;
+  createdBy: string;
+  createdDate: Date;
+  updatedBy: string;
+  updatedDate: Date;
+}
+
+// Person extends Entity
+export class Person extends Entity {
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  dob: string;
+  ssn: string;
+  // ... additional fields
+}
+
+// Usage detection interface
+export interface IEntityUsageDetector {
+  readonly moduleType: string;
+  getEntityUsage(groupingId: string): Promise<EntityUsageResult>;
+  updateEntityReferences(oldId, newEntity, selectedIds?): Promise<void>;
+  updateEntityReferencesWithGrouping(oldId, newId, groupingId, selectedIds?): Promise<void>;
+}
+
+// Usage result structure
+export interface EntityUsageResult {
+  moduleType: string;
+  totalUsage: number;
+  records: EntityUsageRecord[];
+}
+
+export interface EntityUsageRecord {
+  recordId: string;
+  recordNumber: string;
+  recordType?: string;
+  usages: string[];  // e.g., ["Victim in Incident #1", "Suspect in Incident #2"]
+  metadata?: any;
+}
+
+```
